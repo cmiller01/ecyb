@@ -61,7 +61,6 @@ content:
           - { name: store, label: Team store, type: string }
           - { name: donate, label: Donate (PayPal), type: string }
           - { name: instagram, label: Instagram, type: string }
-          - { name: facebook, label: Facebook, type: string }
           - { name: city_field_alerts, label: City field-closure alerts, type: string }
           - { name: pony, label: PONY Baseball, type: string }
           - { name: pca, label: Positive Coaching Alliance, type: string }
