@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { getEvents, calendarLinks } from '../lib/events';
+import { renderFull } from '../lib/event-render';
+import { site } from '../lib/data';
+
+const events = await getEvents();
+---
+<Base title="Calendar" description={`Upcoming ECYB dates for ${site.season_label}: clinics, deadlines, evaluations and league events.`}>
+  <PageHead eyebrow={site.season_label} title="Calendar" intro="Clinics, deadlines, evaluations and league events. Subscribe and changes show up on your phone automatically.">
+    {calendarLinks && (
+      <div class="btn-row" style="margin-top:1.5rem">
+        <a class="btn btn--gold" href={calendarLinks.google} rel="noopener">Add to Google Calendar</a>
+        <a class="btn btn--ghost" href={calendarLinks.ical}>Apple or Outlook</a>
+      </div>
+    )}
+  </PageHead>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <div class="cal" data-calendar set:html={renderFull(events)} />
+      <p class="cal-empty" data-calendar-empty hidden={events.length > 0}>
+        Nothing on the calendar right now. Check back soon, or email <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.
+      </p>
+      <p class="small muted cal-foot">Team practice and game schedules come from your manager once teams are set.</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { liveEvents } from '../lib/live-events';
+  import { renderFull } from '../lib/event-render';
+  const root = document.querySelector<HTMLElement>('[data-calendar]');
+  const empty = document.querySelector<HTMLElement>('[data-calendar-empty]');
+  if (root) {
+    liveEvents().then((events) => {
+      if (!events) return; // keep the build-time list
+      root.innerHTML = renderFull(events); // escaped by renderFull
+      if (empty) empty.hidden = events.length > 0;
+      // The list was redrawn, so re-apply a #event link from the home page.
+      const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (target) { target.classList.add('is-target'); target.scrollIntoView(); }
+    });
+  }
+</script>
+
+<style>
+  .cal :global(.cal-month + .cal-month) { margin-top: 2.5rem; }
+  .cal :global(.cal-month h2) { font-size: 1.6rem; margin-bottom: 0.25rem; }
+  .cal :global(.cal-list) { list-style: none; margin: 0; padding: 0; border-top: 3px solid var(--ink); }
+  .cal :global(.cal-ev) { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 1.25rem; margin: 0; padding: 1.1rem 0; border-bottom: 1px solid var(--line); scroll-margin-top: 96px; }
+  .cal :global(.cal-ev:target), .cal :global(.cal-ev.is-target) { background: var(--gold-100); box-shadow: -0.75rem 0 0 var(--gold-100), 0.75rem 0 0 var(--gold-100); }
+  .cal :global(.cal-ev__date) { display: flex; flex-direction: column; align-items: center; text-align: center; background: var(--green-800); color: #fff; padding: 0.4rem 0.25rem 0.5rem; font-family: var(--font-display); text-transform: uppercase; line-height: 1.05; align-self: start; }
+  .cal :global(.cal-ev__mon) { font-size: 0.95rem; font-weight: 600; letter-spacing: 0.08em; color: var(--gold-500); }
+  .cal :global(.cal-ev__day) { font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .cal :global(.cal-ev__day--approx) { font-size: 1.1rem; padding: 0.2rem 0; }
+  .cal :global(.cal-ev__approx) { margin: 0 0 0.5rem; color: var(--muted); font-size: 0.95rem; }
+  .cal :global(.cal-ev__wk) { font-size: 0.85rem; font-weight: 600; opacity: 0.85; }
+  .cal :global(.cal-ev__body h3) { font-size: 1.2rem; margin: 0 0 0.25rem; }
+  .cal :global(.cal-ev__meta) { display: flex; flex-direction: column; gap: 0.1rem; margin: 0 0 0.5rem; color: var(--muted); font-size: 0.95rem; }
+  .cal :global(.cal-ev__meta a) { font-weight: 600; }
+  .cal :global(.cal-ev__desc p) { margin: 0 0 0.6rem; max-width: 62ch; }
+  .cal :global(.cal-ev__desc p:last-child) { margin-bottom: 0; }
+  .cal :global(.cal-ev__desc a) { overflow-wrap: anywhere; }
+  .cal-empty { color: var(--muted); }
+  .cal-foot { margin-top: 2rem; }
+  @media (max-width: 480px) {
+    .cal :global(.cal-ev) { grid-template-columns: 3.75rem minmax(0, 1fr); gap: 0.9rem; }
+    .cal :global(.cal-ev__day) { font-size: 1.35rem; }
+  }
+</style>

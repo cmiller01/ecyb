@@ -5,14 +5,15 @@
 
 A static site for El Cerrito Youth Baseball built with [Astro](https://astro.build). It's hosted on Cloudflare Workers (static assets), and volunteers edit it through [Pages CMS](https://pagescms.org).
 
-Nothing on the site needs a server or database. Content lives in YAML and Markdown files in this repo. Each edit is a commit, and Cloudflare rebuilds the site in about a minute.
+Content lives in YAML and Markdown files in this repo. Each edit is a commit, and Cloudflare rebuilds the site in about a minute. The one exception is upcoming events, which come live from the league's Google Calendar (see [Upcoming events](#upcoming-events)).
 
 ## Where things live
 
 | What | File | Pages CMS section |
 | --- | --- | --- |
 | News posts | `src/content/news/*.md` | News |
-| Announcement bar, links, contacts, key dates | `src/data/site.yml` | Site settings |
+| Announcement bar, links, contacts, home page copy and photos, calendar ID | `src/data/site.yml` | Site settings |
+| Upcoming events | The league's public Google Calendar | (edit in Google Calendar) |
 | Divisions, fees, deadlines | `src/data/divisions.yml` | Divisions & fees |
 | FAQ | `src/data/faq.yml` | FAQ |
 | Rulebooks, policies, forms | `src/data/documents.yml` | Rules, policies & forms |
@@ -50,7 +51,7 @@ pnpm build
 
 ## Deploy on Cloudflare Workers
 
-The site deploys as a Cloudflare Worker with static assets, which Cloudflare recommends over Pages for new projects. There's no Worker code: `wrangler.jsonc` points Cloudflare at the built `dist/` folder, and static requests are free.
+The site deploys as a Cloudflare Worker with static assets, which Cloudflare recommends over Pages for new projects. `wrangler.jsonc` points Cloudflare at the built `dist/` folder, and static requests are free. The only Worker code is `worker/index.ts`, which answers `/api/events`.
 
 **Automatic deploys from GitHub (recommended):**
 
@@ -71,6 +72,19 @@ pnpm run deploy
 ```
 
 While this is a demo, every page carries `<meta name="robots" content="noindex">` so search engines won't index it. Remove that tag in `src/layouts/Base.astro` when the domain is cut over.
+
+## Upcoming events
+
+The [/calendar](https://ecyb.org/calendar) page, the "Coming up" list on the home page and the short list on the registration page all come from a public Google Calendar. Its ID is in **Site settings → Calendar**.
+
+- To add, change or cancel an event, edit it in Google Calendar. The site picks it up within about five minutes, with no rebuild.
+- The calendar page shows each event in full: date, time, location with a directions link, and the whole description, with links clickable. The short lists show one line per event, and each title links to its full entry.
+- All-day events show as dates ("Jan 17", "Jan 23–24"). Repeating events work too.
+- **Approximate dates:** if the exact day isn't set yet, put the event on its likely day so it sorts in the right place, and make the first line of its description `When: Early June`. The site shows "Early June" instead of the date and notes that the exact date will be announced. Move the event to the real day once it's known. The event drops off the site after the day it's placed on, so don't pick a day earlier than it could happen.
+- The calendar must be public: in Google Calendar, open its **Settings → Access permissions** and check **Make available to public**.
+- Families can subscribe from the links under the list, so changes reach their phones.
+
+How it works: each page is built with the events as they were at build time, and the browser then asks `/api/events` for the current list. That route, in `worker/index.ts`, reads the calendar's public iCal feed, parses it with `src/lib/calendar-feed.ts` (`src/lib/event-render.ts` draws the HTML), and caches the result for five minutes. If the calendar can't be reached, the page keeps the list it was built with. `pnpm dev` doesn't run the Worker, so to try the live route locally run `pnpm build` and then `pnpm exec wrangler dev`.
 
 ## Set up Pages CMS for editors
 
