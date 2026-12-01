@@ -1,19 +1,30 @@
 ---
 interface Props { post: any }
 const { post } = Astro.props;
-const date = post.data.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const d = post.data.date;
+const month = d.toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' });
+const day = d.toLocaleDateString('en-US', { day: 'numeric', timeZone: 'UTC' });
+const year = d.toLocaleDateString('en-US', { year: 'numeric', timeZone: 'UTC' });
 ---
-<article class="news-card">
-  <time datetime={post.data.date.toISOString().slice(0, 10)}>{date}</time>
-  <h3><a href={`/news/${post.id}`}>{post.data.title}</a></h3>
-  {post.data.summary && <p>{post.data.summary}</p>}
+<article class="news-row">
+  <time datetime={d.toISOString().slice(0, 10)}>
+    <span class="news-row__md">{month} {day}</span>
+    <span class="news-row__y">{year}</span>
+  </time>
+  <div>
+    <h3><a href={`/news/${post.id}`}>{post.data.title}</a></h3>
+    {post.data.summary && <p>{post.data.summary}</p>}
+  </div>
 </article>
 <style>
-  .news-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1.25rem 1.4rem; position: relative; transition: border-color .15s, box-shadow .15s; }
-  .news-card:hover { border-color: var(--green-600); box-shadow: var(--shadow); }
-  .news-card time { font-size: 0.85rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
-  .news-card h3 { margin: 0.35rem 0 0.4rem; font-size: 1.15rem; }
-  .news-card h3 a { color: var(--ink); text-decoration: none; }
-  .news-card h3 a::after { content: ''; position: absolute; inset: 0; }
-  .news-card p { margin: 0; color: var(--muted); font-size: 0.96rem; }
+  .news-row { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); position: relative; }
+  .news-row:hover h3 a { color: var(--green-700); text-decoration: underline; }
+  time { display: flex; flex-direction: column; line-height: 1.1; padding-top: 0.15rem; }
+  .news-row__md { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; text-transform: uppercase; color: var(--green-800); }
+  .news-row__y { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  h3 { margin: 0 0 0.25rem; font-size: 1.1rem; }
+  h3 a { color: var(--ink); text-decoration: none; }
+  h3 a::after { content: ''; position: absolute; inset: 0; }
+  p { margin: 0; color: var(--muted); font-size: 0.96rem; }
+  @media (max-width: 480px) { .news-row { grid-template-columns: 4.25rem 1fr; gap: 0.75rem; } }
 </style>

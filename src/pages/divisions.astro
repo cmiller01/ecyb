@@ -4,7 +4,7 @@ import PageHead from '../components/PageHead.astro';
 import { site, divisions } from '../lib/data';
 ---
 <Base title="Divisions" description="ECYB's five PONY divisions, from Shetland tee-ball to Pony.">
-  <PageHead eyebrow="PONY Baseball" title="Divisions" intro="Players are grouped by league age — their age on April 30. Field size grows with the players, so kids are always on a diamond that fits them." />
+  <PageHead eyebrow="PONY Baseball" title="Divisions" intro="Players are grouped by league age, which is their age on April 30. The field grows with the players, so kids always play on a diamond that fits them." />
 
   <nav class="wrap jump" aria-label="Jump to division">
     {divisions.map((d: any) => <a href={`#${d.name.toLowerCase()}`}>{d.name} <span>{d.min_age}–{d.max_age}</span></a>)}
@@ -29,7 +29,7 @@ import { site, divisions } from '../lib/data';
             <div><dt>Format</dt><dd>{d.format}</dd></div>
             <div><dt>Field</dt><dd>{d.bases}</dd></div>
             <div><dt>Home fields</dt><dd>{d.home_fields}</dd></div>
-            <div><dt>Evaluations</dt><dd>{d.evaluations ? 'Yes — January' : 'None'}</dd></div>
+            <div><dt>Evaluations</dt><dd>{d.evaluations ? 'Yes, in January' : 'None'}</dd></div>
             <div><dt>Volunteer hours</dt><dd>{d.volunteer_hours} per family</dd></div>
           </dl>
           {d.notes?.length > 0 && (
@@ -51,11 +51,11 @@ import { site, divisions } from '../lib/data';
 
 <style>
   .jump { display: flex; gap: 0.5rem; flex-wrap: wrap; padding-top: 1.5rem; }
-  .jump a { padding: 0.45rem 0.9rem; border-radius: 999px; border: 1px solid var(--line); background: #fff; text-decoration: none; color: var(--ink); font-weight: 600; }
+  .jump a { padding: 0.45rem 0.9rem; border: 1px solid var(--line-strong); background: #fff; text-decoration: none; color: var(--ink); font-weight: 600; }
   .jump a:hover { border-color: var(--green-600); color: var(--green-800); }
   .jump span { color: var(--muted); font-weight: 500; font-size: 0.9em; margin-left: 0.2em; }
   .divlist { display: grid; gap: 1.25rem; }
-  .div { scroll-margin-top: 96px; border-left: 5px solid var(--green-600); }
+  .div { scroll-margin-top: 96px; border-top-color: var(--green-700); }
   .div__head { display: flex; justify-content: space-between; align-items: start; gap: 1rem; flex-wrap: wrap; }
   .div__head h2 { font-size: clamp(2rem, 4vw, 2.6rem); margin: 0; color: var(--green-800); }
   .div__ages { margin: 0; font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }

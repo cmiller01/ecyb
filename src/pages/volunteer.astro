@@ -23,7 +23,7 @@ const v = volunteer;
           <span>when your hours are done and league uniforms are returned</span>
         </div>
       </div>
-      <p class="muted small" style="margin-top:1rem; max-width:70ch">Choose your jobs when you register, or ask your team business manager. Don't wait — there are more jobs early in the season. Hours only count for listed roles; informally helping another volunteer doesn't. Prefer not to? You can opt out of league hours for an extra ${v.deposit}, but please still help your team.</p>
+      <p class="muted small" style="margin-top:1rem; max-width:70ch">Choose your jobs when you register, or ask your team business manager. Don't wait: there are more jobs early in the season. Hours only count for listed roles; informally helping another volunteer doesn't. Prefer not to? You can opt out of league hours for an extra ${v.deposit}, but please still help your team.</p>
     </div>
   </section>
 
@@ -37,7 +37,7 @@ const v = volunteer;
             <p class="muted small">{c.blurb}</p>
             <ul>
               {c.jobs.map((j: any) => (
-                <li><strong>{j.title}</strong>{j.detail && <span> — {j.detail}</span>}</li>
+                <li><strong>{j.title}</strong>{j.detail && <span>{j.detail}</span>}</li>
               ))}
             </ul>
           </div>
@@ -66,7 +66,7 @@ const v = volunteer;
       <div>
         <p class="eyebrow">Youth umpire program</p>
         <h2>A first job, on the field</h2>
-        <p>Players league-age 12 and older can join our umpire program — including kids who don't play in ECYB. Umpires are paid, train weekly starting in January, and learn to run a game with confidence.</p>
+        <p>Players who are league age 12 and older can join our umpire program, including kids who don't play in ECYB. Umpires are paid, train weekly starting in January, and learn to run a game with confidence.</p>
         <a class="btn btn--green" href={`mailto:${site.contact.email}?subject=Youth%20umpire%20program`}>Ask about umpiring</a>
       </div>
       <ul class="link-list">
@@ -83,7 +83,7 @@ const v = volunteer;
   @media (max-width: 760px) { .cats { grid-template-columns: 1fr; } }
   .cat h3 { font-size: 1.25rem; margin-bottom: 0.15rem; }
   .cat ul { padding-left: 1.1em; font-size: 0.98rem; }
-  .cat li span { color: var(--muted); }
+  .cat li span { display: block; color: var(--muted); font-size: 0.93rem; }
   .open { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
   .open h2 { font-size: 1.8rem; margin-bottom: 0.2rem; }
   .open__roles { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; }

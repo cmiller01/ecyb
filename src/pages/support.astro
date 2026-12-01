@@ -4,13 +4,13 @@ import PageHead from '../components/PageHead.astro';
 import { site, sponsors } from '../lib/data';
 ---
 <Base title="Support ECYB" description="Donate, sponsor a season, or shop ECYB gear.">
-  <PageHead eyebrow="Support" title="Help keep baseball affordable" intro="ECYB receives no public funding. Donations and sponsorships pay for financial aid, equipment, field improvements and coach training — and keep registration fees low." />
+  <PageHead eyebrow="Support" title="Help keep baseball affordable" intro="ECYB receives no public funding. Donations and sponsorships pay for financial aid, equipment, field improvements and coach training, and they keep registration fees low." />
 
   <section class="section">
     <div class="wrap ways grid grid-3">
       <div class="card way">
         <h2 class="h3">Donate</h2>
-        <p class="muted">Any amount helps. You can designate your gift — for example, to financial aid. Donations are tax-deductible to the extent permitted by law.</p>
+        <p class="muted">Any amount helps. You can designate your gift, for example to financial aid. Donations are tax-deductible to the extent permitted by law.</p>
         <a class="btn btn--gold" href={site.links.donate} rel="noopener">Donate with PayPal <span class="ext" aria-hidden="true"></span></a>
       </div>
       <div class="card way">
@@ -67,10 +67,10 @@ import { site, sponsors } from '../lib/data';
   .tier__name { font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.85rem; color: var(--muted); }
   .tier__amt { font-family: var(--font-display); font-weight: 700; font-size: 2.1rem; color: var(--green-800); line-height: 1.1; margin-bottom: 0.75rem; }
   .tier ul { margin: 0; padding-left: 1.1em; font-size: 0.95rem; }
-  .tier--top { border: 2px solid var(--gold-500); background: var(--gold-100); }
-  .sponsors { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0.75rem; }
+  .tier--top { border-top-color: var(--gold-500); background: var(--gold-100); }
+  .sponsors { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1px; background: var(--line-strong); border: 1px solid var(--line-strong); }
   .sponsors li { margin: 0; }
-  .sponsors a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6rem; padding: 1rem; height: 100%; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--ink); font-weight: 600; font-size: 0.92rem; text-align: center; }
-  .sponsors a:hover { border-color: var(--green-600); }
+  .sponsors a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6rem; padding: 1rem; height: 100%; background: #fff; text-decoration: none; color: var(--ink); font-weight: 600; font-size: 0.92rem; text-align: center; }
+  .sponsors a:hover { background: var(--green-50); }
   .sponsors img { max-height: 72px; width: auto; }
 </style>
