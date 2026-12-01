@@ -1,21 +1,23 @@
-# Answers support Markdown (links, **bold**, lists).
 sections:
   - title: Registration & fees
     items:
       - q: Who can play?
         a: >-
-          Any boy or girl whose league age is 5 through 14, whether it's their
-          first season or they've played for years. League age is your
-          player's age on **April 30** of the season year; the
-          [division finder](/register#age) will work it out. You don't need to
-          live in El Cerrito, though residents get priority if a division
-          fills up.
+          Any child whose league age is 5 through 14, whether it's their first
+          season or they've played for years. League age is your player's age on
+          **April 30** of the season year; the [division finder](/register#age)
+          will work it out. You don't need to live in El Cerrito, though
+          residents get priority if a division fills up.
+
+
+          *Note four-year olds can register for Shetland, please contact
+          info@ecyb.org to request
       - q: How much does it cost?
         a: >-
-          Spring 2027 is **$175 for Shetland** and **$300 for Pinto through Pony**,
-          plus a refundable **$100 parent participation deposit** per family.
-          Families who register by the end of November get a $25 early-bird
-          discount.
+          Spring 2027 is **$175 for Shetland** and **$300 for Pinto through
+          Pony**, plus a refundable **$100 parent participation deposit** per
+          family. Families who register by the end of November get a $25
+          early-bird discount.
       - q: What do the fees pay for?
         a: >-
           ECYB runs almost entirely on volunteer labor, which keeps fees low.
@@ -25,7 +27,8 @@ sections:
       - q: Is financial assistance available?
         a: >-
           Yes. Families can request reduced fees (typically 50% of registration)
-          by emailing the [league president](mailto:president@ecyb.org?subject=Financial%20aid%20request).
+          by emailing the [league
+          president](mailto:president@ecyb.org?subject=Financial%20aid%20request).
           Pay the parent participation deposit and half the registration fee
           when you register. Aid depends on available funds, which come mostly
           from donations by other ECYB families. You'll hear back before the
@@ -42,9 +45,9 @@ sections:
           depend on field space and approved managers, so sometimes the waitlist
           is on because we need a few more players to form the next team, so
           please don't let it stop you from registering. If a division is
-          oversubscribed, placement priority is: El Cerrito residents,
-          returning non-residents, siblings of returning non-residents, then
-          new non-residents.
+          oversubscribed, placement priority is: El Cerrito residents, returning
+          non-residents, siblings of returning non-residents, then new
+          non-residents.
       - q: Can my player play up or down a division?
         a: >-
           Players are placed in their age division by default. Playing up one
@@ -52,7 +55,6 @@ sections:
           divisions and the league makes the final call. Playing up can affect
           All-Star selection. Playing down requires a written request to the
           board documenting extenuating circumstances.
-
   - title: Teams & evaluations
     items:
       - q: How are teams formed?
@@ -60,32 +62,30 @@ sections:
           Our goal is balanced teams. In Pinto, Mustang and Bronco, new players
           and players moving up a division attend a short **player evaluation**
           in January: a few grounders, fly balls, throws and swings. It's not a
-          tryout. Evaluations exist so every team gets a fair mix of
-          experienced and newer players, which keeps games close. Managers then draft teams. Shetland and
-          Pony don't hold evaluations.
+          tryout. Evaluations exist so every team gets a fair mix of experienced
+          and newer players, which keeps games close. Managers then draft teams.
+          Shetland and Pony don't hold evaluations.
       - q: Can my child be on a team with friends?
         a: >-
-          In Shetland, yes. Buddy requests are honored where possible, and
-          teams are often formed by neighborhood. In Pinto and up, no: we don't
-          take team requests, and players can't switch teams after the draft.
+          In Shetland, yes. Buddy requests are honored where possible, and teams
+          are often formed by neighborhood. In Pinto and up, no: we don't take
+          team requests, and players can't switch teams after the draft.
       - q: How big are teams?
         a: Usually 11–14 players. Shetland teams can run 10–15.
       - q: Who are the coaches?
         a: >-
           Parents and family members. Managers and coaches apply and interview
           with the board in November–December, pass a Live Scan background
-          check, and attend ECYB coaching clinics and Positive Coaching
-          Alliance training. Interested? Check the coaching box when you
-          register.
-
+          check, and attend ECYB coaching clinics and Positive Coaching Alliance
+          training. Interested? Check the coaching box when you register.
   - title: The season
     items:
       - q: What does the season look like?
         a: >-
           Registration runs November through January, evaluations are in
           January, practices start the first week of February, Opening Day is
-          the first weekend of March, and the season ends with playoffs in
-          early June.
+          the first weekend of March, and the season ends with playoffs in early
+          June.
       - q: How often do teams practice and play?
         a: >-
           Pinto and up usually practice two or three times a week in February,
@@ -114,7 +114,6 @@ sections:
           sizing before you do. Cleats are optional (no metal cleats in
           Shetland). Protective cups are required in Mustang, Bronco and Pony.
           Each team gets an equipment bag with balls and catcher's gear.
-
   - title: Volunteering
     items:
       - q: Why do I have to volunteer?
@@ -122,14 +121,13 @@ sections:
           ECYB is run entirely by parents. Each family pays a **$100 deposit**
           and completes **10 volunteer hours** (5 for Shetland-only families,
           plus 3 for each additional player). Finish your hours and return any
-          league uniforms, and the deposit is refunded. See [Volunteer](/volunteer)
-          for jobs and how hours count.
+          league uniforms, and the deposit is refunded. See
+          [Volunteer](/volunteer) for jobs and how hours count.
       - q: Can I opt out of volunteering?
         a: >-
           You can opt out of league hours by paying an additional $100, but
           families are still asked to put in five hours supporting their
           player's team.
-
   - title: Contact
     items:
       - q: Who do I contact with a question or concern?
