@@ -8,7 +8,7 @@ season_year: 2027
 
 # Shown as a thin bar at the very top of every page. Leave text empty to hide it.
 announcement:
-  text: "Spring 2027 registration is open — Pinto through Pony closes Jan 17."
+  text: "Spring 2027 registration is open. Pinto through Pony closes Jan 17."
   link: /register
   link_label: Register
 
@@ -17,7 +17,6 @@ links:
   store: https://teamlocker.squadlocker.com/#/lockers/el-cerrito-youth-baseball-404371
   donate: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=P5JP9CFPWN4Q2&source=url
   instagram: https://www.instagram.com/elcerritoyouthbaseball
-  facebook: https://www.facebook.com/profile.php?id=1000697987
   city_field_alerts: https://www.el-cerrito.org/list.aspx
   pony: https://www.pony.org/
   pca: https://positivecoach.org/
@@ -40,7 +39,7 @@ key_dates:
     detail: Pinto, Mustang, Bronco and Pony.
   - when: Late Jan
     title: Player evaluations
-    detail: Pinto, Mustang and Bronco. Low-key — used to balance teams.
+    detail: Pinto, Mustang and Bronco. Low-key, and only used to balance teams.
   - when: Feb 1
     title: Shetland registration closes · practices begin
   - when: Early Mar

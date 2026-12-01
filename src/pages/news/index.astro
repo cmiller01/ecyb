@@ -10,8 +10,8 @@ const posts = (await getCollection('news', ({ data }) => !data.draft))
 <Base title="News" description="Announcements from El Cerrito Youth Baseball.">
   <PageHead eyebrow="News" title="League news" intro="Announcements, schedules and the occasional thank-you." />
   <section class="section">
-    <div class="wrap narrow grid">
-      {posts.map((post) => <NewsCard post={post} />)}
+    <div class="wrap narrow"><div style="border-top:3px solid var(--ink)">
+      {posts.map((post) => <NewsCard post={post} />)}</div>
     </div>
   </section>
 </Base>

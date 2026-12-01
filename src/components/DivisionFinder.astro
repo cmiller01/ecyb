@@ -31,8 +31,8 @@ const divs = divisions.map((d: any) => ({ name: d.name, min: d.min_age, max: d.m
     if (!y || y < 1990) return;
     const age = ageOn(new Date(y, m - 1, dd), new Date(year, 3, 30));
     let html = '<p class="finder__age">League age <strong>' + age + '</strong></p>';
-    if (age < 4) html += '<p>Too young for ' + year + ' — we would love to see them next year!</p>';
-    else if (age === 4 && new Date(y, m - 1, dd) > new Date(year - 5, 7, 31)) html += '<p>Born after August 31, ' + (year - 5) + '? Email <a href="mailto:info@ecyb.org">info@ecyb.org</a> and we’ll talk through options.</p>';
+    if (age < 4) html += '<p>Too young for ' + year + '. We would love to see them next year!</p>';
+    else if (age === 4 && new Date(y, m - 1, dd) > new Date(year - 5, 7, 31)) html += '<p>Born after August 31, ' + (year - 5) + '? Email <a href="mailto:info@ecyb.org">info@ecyb.org</a> and we\'ll talk through options.</p>';
     else if (age === 4) html += card(by(5), '<span class="finder__note">Four-year-olds can join Shetland by petition. Email info@ecyb.org.</span>');
     else if (age === 6) html += card(by(6)) + '<p class="finder__or">or</p>' + card(by(7), '<span class="finder__note">Six-year-olds may choose Pinto; the Junior level is coach pitch.</span>');
     else if (by(age)) html += card(by(age));
@@ -46,12 +46,12 @@ const divs = divisions.map((d: any) => ({ name: d.name, min: d.min_age, max: d.m
 
 <style>
   .finder h3 { font-size: 1.3rem; margin-bottom: 0.25rem; }
-  .finder__form input { font: inherit; padding: 0.65rem 0.8rem; border: 1px solid #c9cdc4; border-radius: 8px; width: 100%; max-width: 260px; background: #fff; color: var(--ink); }
+  .finder__form input { font: inherit; padding: 0.65rem 0.8rem; border: 1px solid var(--line-strong); width: 100%; max-width: 260px; background: #fff; color: var(--ink); }
   .finder__form input:focus { outline: 3px solid var(--gold-500); border-color: var(--green-700); }
   .finder__result { margin-top: 1rem; }
   .finder :global(.finder__age) { margin: 0 0 0.5rem; color: var(--muted); }
-  .finder :global(.finder__div) { display: flex; flex-direction: column; background: var(--green-50); border: 1px solid var(--green-100); border-radius: var(--radius); padding: 0.85rem 1rem; }
-  .finder :global(.finder__name) { font-family: var(--font-display); font-weight: 700; font-size: 1.6rem; color: var(--green-800); line-height: 1.1; }
+  .finder :global(.finder__div) { display: flex; flex-direction: column; background: var(--green-50); border-left: 4px solid var(--green-700); padding: 0.85rem 1rem; }
+  .finder :global(.finder__name) { font-family: var(--font-display); font-weight: 700; font-size: 1.6rem; text-transform: uppercase; color: var(--green-800); line-height: 1.1; }
   .finder :global(.finder__meta) { font-size: 0.93rem; color: var(--muted); }
   .finder :global(.finder__note) { font-size: 0.9rem; margin-top: 0.35rem; }
   .finder :global(.finder__or) { text-align: center; margin: 0.4rem 0; color: var(--muted); font-size: 0.9rem; }

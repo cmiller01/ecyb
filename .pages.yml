@@ -61,7 +61,6 @@ content:
           - { name: store, label: Team store, type: string }
           - { name: donate, label: Donate (PayPal), type: string }
           - { name: instagram, label: Instagram, type: string }
-          - { name: facebook, label: Facebook, type: string }
           - { name: city_field_alerts, label: City field-closure alerts, type: string }
           - { name: pony, label: PONY Baseball, type: string }
           - { name: pca, label: Positive Coaching Alliance, type: string }
@@ -207,14 +206,6 @@ content:
       - { name: hours, label: Hours per family, type: number }
       - { name: shetland_hours, label: Hours for Shetland-only families, type: number }
       - { name: extra_player_hours, label: Extra hours per additional player, type: number }
-      - name: signups
-        label: Sign-up sheets
-        type: object
-        list: true
-        fields:
-          - { name: title, label: Title, type: string }
-          - { name: detail, label: Detail, type: string }
-          - { name: url, label: URL, type: string }
       - name: categories
         label: Job categories
         type: object
