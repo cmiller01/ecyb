@@ -8,5 +8,9 @@
     "directory": "./dist",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
-  }
+  },
+  // Enables `wrangler preview`, which Workers Builds runs for non-production
+  // branches to give each PR its own preview URL. Empty is fine: assets and
+  // compatibility settings above apply to previews too.
+  "previews": {}
 }

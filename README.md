@@ -47,8 +47,9 @@ The site deploys as a Cloudflare Worker with static assets, which Cloudflare rec
 
 1. In the Cloudflare dashboard, go to **Workers & Pages → Create → Import a repository** and pick this repo.
 2. Set the build command to `npm run build` and the deploy command to `npx wrangler deploy`.
-3. Every push to `main` deploys to `ecyb.<your-subdomain>.workers.dev`. Other branches get preview URLs.
-4. At cutover, go to **Settings → Domains & Routes** and add `ecyb.org` as a custom domain.
+3. Under **Settings → Build → Branch control**, enable builds for non-production branches and set their deploy command to `npx wrangler preview`.
+4. Every push to `main` deploys to `ecyb.<your-subdomain>.workers.dev`, and every other branch gets its own preview URL. `wrangler preview` needs the `previews` block in `wrangler.jsonc`, which is already there.
+5. At cutover, go to **Settings → Domains & Routes** and add `ecyb.org` as a custom domain.
 
 **Manual deploy from your machine:**
 
