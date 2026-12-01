@@ -35,30 +35,8 @@ home:
   # Optional. The first photo is the big one (and the only one shown on phones).
   photos: []
 
-# Key dates shown on the home page and registration page, in order.
-# Add "date" (YYYY-MM-DD) to give a date an "Add to calendar" link.
-key_dates:
-  - when: Dec 12
-    date: "2026-12-12"
-    title: Winter hitting clinics
-    detail: Free. Pinto/Mustang and Bronco/Pony sessions.
-  - when: Dec 19
-    date: "2026-12-19"
-    title: Winter defensive clinics
-    detail: Free. Pinto/Mustang and Bronco/Pony sessions.
-  - when: Jan 17
-    date: "2027-01-17"
-    title: Registration closes
-    detail: Pinto, Mustang, Bronco and Pony.
-  - when: Late Jan
-    title: Player evaluations
-    detail: Pinto, Mustang and Bronco. Low-key, and only used to balance teams.
-  - when: Feb 1
-    date: "2027-02-01"
-    title: Shetland registration closes · practices begin
-  - when: Early Mar
-    title: Opening Day
-    detail: Parade, hot dogs, team photos.
-  - when: Jun 6
-    date: "2027-06-06"
-    title: Last day of the season
+# Upcoming events on the home and registration pages come from this public
+# Google Calendar. Edits in Google Calendar show up on the site within a few
+# minutes, with no rebuild needed.
+calendar:
+  google_id: f831389d224b40440befc551444df2c40392d9a88ded375b7e700a6d989db86b@group.calendar.google.com

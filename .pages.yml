@@ -87,19 +87,15 @@ content:
             fields:
               - { name: image, label: Image, type: image, required: true }
               - { name: alt, label: Describe the photo (for screen readers), type: string, required: true }
-      - name: key_dates
-        label: Key dates
+      - name: calendar
+        label: Calendar
         type: object
-        list: true
-        description: Shown on the home page (first three) and registration page, in this order.
+        description: The home and registration pages list upcoming events from this Google Calendar, which must be public. Add, change or remove events in Google Calendar and the site follows within a few minutes.
         fields:
-          - { name: when, label: When (e.g. "Jan 17" or "Early Mar"), type: string, required: true }
-          - name: date
-            label: Exact date (optional)
-            type: date
-            description: Set this to show an "Add to calendar" link. Leave empty for dates like "Late Jan".
-          - { name: title, label: What, type: string, required: true }
-          - { name: detail, label: Detail (optional), type: string }
+          - name: google_id
+            label: Google Calendar ID
+            type: string
+            description: In Google Calendar, open the calendar's Settings → Integrate calendar → Calendar ID (ends in @group.calendar.google.com).
 
   # ------------------------------------------------------------------- Divisions
   - name: divisions
