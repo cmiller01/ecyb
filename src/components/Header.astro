@@ -2,13 +2,10 @@
 import { site } from '../lib/data';
 
 const nav = [
-  { href: '/register', label: 'Register' },
-  { href: '/divisions', label: 'Divisions' },
-  { href: '/fields', label: 'Fields' },
-  { href: '/rules', label: 'Rules' },
+  { href: '/divisions', label: 'Divisions & fees' },
+  { href: '/fields', label: 'Fields & rainouts' },
   { href: '/volunteer', label: 'Volunteer' },
-  { href: '/faq', label: 'FAQ' },
-  { href: '/about', label: 'About' },
+  { href: '/faq', label: 'Help & FAQ' },
 ];
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isActive = (href: string) => path === href || path.startsWith(href + '/');
@@ -38,6 +35,9 @@ const a = site.announcement;
         {nav.map((item) => (
           <li><a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a></li>
         ))}
+        <li class="nav__mobile-only"><a href="/register">Registration &amp; fees</a></li>
+        <li class="nav__mobile-only"><a href="/rules">Rules &amp; policies</a></li>
+        <li class="nav__mobile-only"><a href="/about">Board &amp; contacts</a></li>
         <li class="nav__mobile-only"><a href="/news">News</a></li>
         <li class="nav__mobile-only"><a href="/support">Support &amp; sponsors</a></li>
         <li class="nav__mobile-only"><a href={site.links.store} rel="noopener">Team store <span class="ext" aria-hidden="true"></span></a></li>
@@ -45,7 +45,6 @@ const a = site.announcement;
     </nav>
 
     <div class="header-actions">
-      <a class="store-link" href={site.links.store} rel="noopener">Store</a>
       <a class="btn btn--gold btn--sm" href={site.links.register} rel="noopener">Register</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-list">
         <span class="sr-only">Menu</span>
@@ -84,20 +83,17 @@ const a = site.announcement;
   .nav { margin-left: auto; }
   .nav ul { list-style: none; display: flex; gap: 0.15rem; margin: 0; padding: 0; }
   .nav li { margin: 0; }
-  .nav a { display: block; padding: 0.5rem 0.7rem; text-decoration: none; color: var(--ink); font-weight: 600; font-size: 0.98rem; }
+  .nav a { display: block; padding: 0.5rem 0.85rem; text-decoration: none; color: var(--ink); font-weight: 600; font-size: 0.98rem; }
   .nav a:hover { background: var(--green-50); color: var(--green-800); }
   .nav a[aria-current='page'] { color: var(--green-700); box-shadow: inset 0 -2px 0 var(--gold-500); border-radius: 0; }
   .nav__mobile-only { display: none; }
 
   .header-actions { display: flex; align-items: center; gap: 0.75rem; }
-  .store-link { font-weight: 600; text-decoration: none; color: var(--ink); font-size: 0.98rem; }
-  .store-link:hover { color: var(--green-700); }
   .menu-btn { display: none; background: none; border: 0; padding: 8px; margin-right: -8px; color: var(--ink); cursor: pointer; }
 
   @media (max-width: 980px) {
     .site-header__inner { gap: 0.75rem; }
     .menu-btn { display: inline-flex; }
-    .store-link { display: none; }
     .header-actions { margin-left: auto; }
     .nav { position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 12px 24px rgb(0 0 0 / 0.08); display: none; margin: 0; }
     .site-header.is-open .nav { display: block; }

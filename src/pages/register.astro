@@ -44,7 +44,7 @@ import { site, divisions, volunteer } from '../lib/data';
         </ol>
       </div>
       <div class="side">
-        <DivisionFinder />
+        <DivisionFinder id="age" headingLevel="h3" />
         <div class="card" id="dates">
           <h3>Season calendar</h3>
           <KeyDates />
@@ -82,7 +82,7 @@ import { site, divisions, volunteer } from '../lib/data';
 
 <style>
   .reg-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(24px, 5vw, 56px); align-items: start; }
-  .side { display: grid; gap: 1rem; position: sticky; top: 88px; }
+  .side { display: grid; gap: 1rem; align-content: start; }
   .side h3 { font-size: 1.3rem; }
   .mt { margin-top: 2.5rem; }
   .fees { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line-strong); border-radius: var(--radius); overflow: hidden; margin-bottom: 0.75rem; }
@@ -96,6 +96,5 @@ import { site, divisions, volunteer } from '../lib/data';
   .chart { border-radius: var(--radius); }
   @media (max-width: 900px) {
     .reg-grid { grid-template-columns: 1fr; }
-    .side { position: static; }
   }
 </style>

@@ -5,7 +5,7 @@ import PageHead from '../../components/PageHead.astro';
 import NewsCard from '../../components/NewsCard.astro';
 
 const posts = (await getCollection('news', ({ data }) => !data.draft))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  .sort((a, b) => Number(b.data.pinned) - Number(a.data.pinned) || b.data.date.valueOf() - a.data.date.valueOf());
 ---
 <Base title="News" description="Announcements from El Cerrito Youth Baseball.">
   <PageHead eyebrow="News" title="League news" intro="Announcements, schedules and the occasional thank-you." />

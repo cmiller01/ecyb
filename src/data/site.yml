@@ -8,9 +8,9 @@ season_year: 2027
 
 # Shown as a thin bar at the very top of every page. Leave text empty to hide it.
 announcement:
-  text: "Spring 2027 registration is open. Pinto through Pony closes Jan 17."
-  link: /register
-  link_label: Register
+  text: "Spring 2027 sign-ups close Jan 17 (Shetland Feb 1)."
+  link: /#finder
+  link_label: Find your division
 
 links:
   register: https://www.ecyb.org/Default.aspx?tabid=1653944
@@ -26,24 +26,39 @@ contact:
   president_email: president@ecyb.org
   mailing_address: "ECYB, PO Box 194, El Cerrito, CA 94530"
 
+# Home page copy and photos.
+home:
+  headline: Every kid plays.
+  lead: Neighborhood baseball for El Cerrito kids ages 5–14, run by parents. Balanced teams, no cuts, six city parks.
+  season: Early March to June 6
+  season_note: Opening Day parade kicks it off
+  # Optional. The first photo is the big one (and the only one shown on phones).
+  photos: []
+
 # Key dates shown on the home page and registration page, in order.
+# Add "date" (YYYY-MM-DD) to give a date an "Add to calendar" link.
 key_dates:
   - when: Dec 12
+    date: "2026-12-12"
     title: Winter hitting clinics
     detail: Free. Pinto/Mustang and Bronco/Pony sessions.
   - when: Dec 19
+    date: "2026-12-19"
     title: Winter defensive clinics
     detail: Free. Pinto/Mustang and Bronco/Pony sessions.
   - when: Jan 17
+    date: "2027-01-17"
     title: Registration closes
     detail: Pinto, Mustang, Bronco and Pony.
   - when: Late Jan
     title: Player evaluations
     detail: Pinto, Mustang and Bronco. Low-key, and only used to balance teams.
   - when: Feb 1
+    date: "2027-02-01"
     title: Shetland registration closes · practices begin
   - when: Early Mar
     title: Opening Day
     detail: Parade, hot dogs, team photos.
   - when: Jun 6
+    date: "2027-06-06"
     title: Last day of the season

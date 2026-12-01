@@ -1,83 +1,89 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import KeyDates from '../components/KeyDates.astro';
-import NewsCard from '../components/NewsCard.astro';
-import { site, divisions, sponsors, fields, mapsUrl } from '../lib/data';
+import DivisionFinder from '../components/DivisionFinder.astro';
+import { site, divisions, sponsors, fields, volunteer, mapsUrl } from '../lib/data';
 
-const posts = (await getCollection('news', ({ data }) => !data.draft))
-  .sort((a, b) => Number(b.data.pinned) - Number(a.data.pinned) || b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, 3);
+const home = site.home ?? {};
+const photos: { image: string; alt: string }[] = (home.photos ?? []).filter((p: any) => p?.image);
+
+const fees = divisions.map((d: any) => Number(d.fee));
+const hours = divisions.map((d: any) => Number(d.volunteer_hours)).filter(Boolean);
+const range = (xs: number[], fmt = (n: number) => String(n)) => {
+  const lo = Math.min(...xs), hi = Math.max(...xs);
+  return lo === hi ? fmt(lo) : `${fmt(lo)}–${fmt(hi)}`;
+};
+const youngest = divisions[0].min_age;
+const oldest = divisions[divisions.length - 1].max_age;
+const shortAddr = (a: string) => a.split(',')[0];
+
+const facts = [
+  { label: 'When', value: home.season, note: home.season_note },
+  { label: 'Where', value: `${fields.parks.length} El Cerrito parks`, note: 'Close enough to walk or bike' },
+  { label: 'Cost', value: range(fees, (n) => `$${n}`), note: `+ $${volunteer.deposit} deposit you get back` },
+  { label: 'Your part', value: `${range(hours)} volunteer hours`, note: 'Snack bar, field prep, coaching' },
+].filter((f) => f.value);
 ---
 <Base>
   <section class="hero">
     <div class="wrap hero__grid">
       <div class="hero__copy">
-        <p class="eyebrow">{site.season_label} · Registration open</p>
-        <h1>El Cerrito Youth Baseball</h1>
-        <p class="hero__lead">ECYB is a volunteer-run league for boys and girls ages 5–14. We teach the game, keep teams balanced, and make sure every kid gets to play.</p>
-        <div class="btn-row">
-          <a class="btn btn--gold" href={site.links.register} rel="noopener">Register for {site.season_year}</a>
-          <a class="btn btn--ghost" href="/register#age">Find your division</a>
-        </div>
+        <h1>{home.headline ?? 'Every kid plays.'}</h1>
+        <p class="hero__lead">{home.lead ?? `Neighborhood baseball for El Cerrito kids ages ${youngest}–${oldest}, run by parents.`}</p>
+        <DivisionFinder />
       </div>
-      <aside class="board" aria-labelledby="dates-h">
-        <h2 id="dates-h" class="board__h">Coming up</h2>
-        <KeyDates limit={5} dark />
-        <a class="board__more" href="/register#dates">Full season calendar <span class="arrow" aria-hidden="true"></span></a>
-      </aside>
+
+      {photos.length > 0 ? (
+        <div class:list={['hero__media', { 'hero__media--one': photos.length === 1 }]}>
+          {photos.slice(0, 3).map((p, i) => (
+            <img src={p.image} alt={p.alt} loading={i === 0 ? 'eager' : 'lazy'} class:list={{ 'is-main': i === 0 }} />
+          ))}
+        </div>
+      ) : (
+        <div class="hero__media hero__media--empty" aria-hidden="true">
+          <img src="/images/ecyb-logo.png" alt="" width="220" height="220" />
+        </div>
+      )}
     </div>
   </section>
 
-  <section class="section">
+  <section class="facts-wrap" aria-label="The season at a glance">
     <div class="wrap">
-      <div class="section-head">
-        <h2>Divisions</h2>
-        <a href="/divisions">Compare divisions <span class="arrow" aria-hidden="true"></span></a>
-      </div>
-      <ol class="lineup">
-        {divisions.map((d: any) => (
-          <li>
-            <a href={`/divisions#${d.name.toLowerCase()}`}>
-              <span class="lineup__name">{d.name}</span>
-              <span class="lineup__ages">Ages {d.min_age}–{d.max_age}</span>
-              <span class="lineup__fmt">{d.format}</span>
-              <span class="lineup__field">{d.bases}</span>
-              <span class="arrow" aria-hidden="true"></span>
-            </a>
-          </li>
+      <dl class="facts">
+        {facts.map((f) => (
+          <div class="fact">
+            <dt>{f.label}</dt>
+            <dd><strong>{f.value}</strong>{f.note && <span>{f.note}</span>}</dd>
+          </div>
         ))}
-      </ol>
+      </dl>
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap home-split">
-      <div>
-        <div class="section-head">
-          <h2>News</h2>
-          <a href="/news">All news <span class="arrow" aria-hidden="true"></span></a>
-        </div>
-        <div class="news-list">
-          {posts.map((post) => <NewsCard post={post} />)}
-        </div>
+  <section class="home-section">
+    <div class="wrap split">
+      <div class="upcoming" id="dates">
+        <h2>Coming up</h2>
+        <KeyDates limit={3} dark />
+        <a class="upcoming__more" href="/register#dates">Full season calendar <span class="arrow" aria-hidden="true"></span></a>
       </div>
+
       <div>
-        <div class="section-head">
-          <h2>Where we play</h2>
-          <a href="/fields">Rainout policy <span class="arrow" aria-hidden="true"></span></a>
-        </div>
-        <ul class="parks">
-          {fields.parks.map((p: any) => (
+        <h2 class="h-sm">Divisions</h2>
+        <p class="sub">The field grows with the kids. Ages are as of April 30, {site.season_year}.</p>
+        <ul class="lineup">
+          {divisions.map((d: any) => (
             <li>
-              <a href={mapsUrl(p.address)} rel="noopener">
-                <span class="parks__name">{p.name}</span>
-                <span class="parks__divs">{p.used_by.join(' · ')}</span>
+              <a href={`/divisions#${d.name.toLowerCase()}`}>
+                <span class="lineup__name" data-ages={`${d.min_age}–${d.max_age}`}>{d.name}</span>
+                <span class="lineup__ages">Ages {d.min_age}–{d.max_age}</span>
+                <span class="lineup__fmt">{d.format}{d.bases && ` · ${d.bases.split(' · ').pop()}`}</span>
+                <span class="lineup__fee">${d.fee}</span>
+                <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
               </a>
             </li>
           ))}
         </ul>
-        <p class="small muted">Tap a park for directions. All fields are City of El Cerrito parks.</p>
       </div>
     </div>
   </section>
@@ -85,104 +91,144 @@ const posts = (await getCollection('news', ({ data }) => !data.draft))
   <section class="band">
     <div class="wrap band__inner">
       <div>
-        <p class="eyebrow">Run by parents</p>
-        <h2>Every family pitches in</h2>
-        <p>No paid staff runs this league. Managers, coaches, field crews and the board are all parents, and most of our umpires are current and former ECYB players. That's what keeps fees low and the league feeling like a community.</p>
+        <h2 class="h-sm">Run by parents like you</h2>
+        <p>No paid staff. Managers, coaches, field crews and the board are all ECYB parents, and many umpires are former players. It's why fees stay low.</p>
       </div>
       <div class="btn-row">
-        <a class="btn btn--green" href="/volunteer">How volunteering works</a>
-        <a class="btn btn--ghost" href="/about">Meet the board</a>
+        <a class="btn btn--green" href="/volunteer">Ways to help</a>
+        <a class="btn btn--outline" href="/about">Meet the board</a>
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Our sponsors</h2>
-        <a href="/support">Become a sponsor <span class="arrow" aria-hidden="true"></span></a>
+  <section class="home-section">
+    <div class="wrap split split--even">
+      <div>
+        <h2 class="h-sm">Where we play</h2>
+        <p class="sub">Rain? Fields are called ON or OFF by 8am on weekends. <a href="/fields">Rainout policy</a> · <a href={site.links.city_field_alerts} rel="noopener">City closure alerts</a></p>
+        <ul class="parks">
+          {fields.parks.map((p: any) => (
+            <li>
+              <a href={mapsUrl(p.address)} rel="noopener">
+                <span>
+                  <span class="parks__name">{p.name}</span>
+                  <span class="parks__meta">{shortAddr(p.address)} · {p.used_by.join(', ')}</span>
+                </span>
+                <span class="parks__dir">Directions<span class="sr-only"> to {p.name}</span></span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
-      <ul class="sponsors">
-        {sponsors.sponsors.map((s: any) => (
-          <li><a href={s.url} rel="noopener" title={s.name}><img src={s.logo} alt={s.name} /></a></li>
-        ))}
-      </ul>
-      <div class="store">
-        <div>
-          <h3>Team store</h3>
-          <p>ECYB hats, hoodies and spirit wear in green and gold.</p>
-        </div>
-        <a class="btn btn--green" href={site.links.store} rel="noopener">Shop ECYB gear <span class="ext" aria-hidden="true"></span></a>
+
+      <div>
+        <h2 class="h-sm">Thanks to our neighbors</h2>
+        <p class="sub">Local businesses that sponsor a team. <a href="/support">Sponsor one</a></p>
+        <ul class="sponsors">
+          {sponsors.sponsors.map((s: any) => (
+            <li><a href={s.url} rel="noopener" title={s.name}><img src={s.logo} alt={s.name} loading="lazy" /></a></li>
+          ))}
+        </ul>
       </div>
     </div>
   </section>
 </Base>
 
 <style>
-  /* Hero */
-  .hero { background: var(--green-800); color: #fff; border-bottom: 6px solid var(--gold-500); }
-  .hero__grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; padding-top: clamp(40px, 7vw, 88px); padding-bottom: clamp(40px, 7vw, 88px); }
-  .hero .eyebrow { color: var(--gold-500); }
-  .hero h1 { font-size: clamp(2.8rem, 7vw, 5rem); margin-bottom: 0.3em; max-width: 11ch; }
-  .hero__lead { font-size: clamp(1.08rem, 1.6vw, 1.2rem); color: rgb(255 255 255 / 0.88); max-width: 46ch; margin-bottom: 1.75rem; }
+  .h-sm { font-size: clamp(1.6rem, 3vw, 1.75rem); margin-bottom: 0.2rem; }
+  .sub { font-size: 0.9rem; color: var(--muted); margin: 0 0 0.6rem; }
 
-  /* Scoreboard */
-  .board { background: var(--green-950); color: #fff; padding: 1.4rem 1.5rem 1.25rem; border-top: 4px solid var(--gold-500); }
-  .board__h { font-size: 1rem; letter-spacing: 0.14em; color: var(--gold-500); margin-bottom: 1rem; }
-  .board__more { display: inline-block; margin-top: 1rem; color: #fff; font-weight: 600; font-size: 0.92rem; }
-  .board__more:hover { color: var(--gold-400); }
+  /* Hero: headline + finder, photos alongside */
+  .hero__grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: start; padding-top: clamp(24px, 5vw, 48px); padding-bottom: 32px; }
+  .hero h1 { font-size: clamp(2.75rem, 7vw, 5rem); line-height: 0.92; color: var(--green-800); margin-bottom: 0.25em; }
+  .hero__lead { font-size: clamp(1.06rem, 1.6vw, 1.25rem); max-width: 32em; margin-bottom: 1.5rem; }
 
-  /* Divisions as a lineup card */
-  .lineup { list-style: none; padding: 0; margin: 0; border-top: 3px solid var(--ink); }
-  .lineup li { margin: 0; border-bottom: 1px solid var(--line-strong); }
-  .lineup a { display: grid; grid-template-columns: 11rem 7rem 1fr 1fr 1.5rem; align-items: baseline; gap: 1rem; padding: 0.9rem 0.25rem; text-decoration: none; color: var(--ink); }
+  .hero__media { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .hero__media img { width: 100%; height: 170px; object-fit: cover; }
+  .hero__media img.is-main { grid-column: span 2; height: 300px; }
+  .hero__media--one img.is-main { height: 482px; }
+  /* No photos yet: mown-outfield stripes with the logo. */
+  .hero__media--empty { display: flex; align-items: center; justify-content: center; height: 482px; background: repeating-linear-gradient(135deg, var(--green-800) 0 14px, var(--green-700) 14px 28px); border-bottom: 6px solid var(--gold-500); }
+  .hero__media--empty img { width: 220px; height: 220px; filter: drop-shadow(0 6px 18px rgb(0 0 0 / 0.35)); }
+
+  /* Season at a glance */
+  .facts-wrap { padding-bottom: 40px; }
+  .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; }
+  .fact { background: var(--card); border: 1px solid var(--line); padding: 16px; }
+  .fact dt { font-size: 0.82rem; color: var(--muted); }
+  .fact dd { margin: 0; display: flex; flex-direction: column; line-height: 1.35; }
+  .fact strong { font-size: 1.1rem; }
+  .fact span { font-size: 0.88rem; color: var(--muted); margin-top: 0.2rem; }
+
+  .home-section { padding-bottom: 48px; }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 40px; align-items: start; }
+  .split--even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  /* Coming up */
+  .upcoming { background: var(--green-800); color: #fff; padding: 24px; }
+  .upcoming h2 { font-size: 1.6rem; color: var(--gold-500); margin-bottom: 0.75rem; }
+  .upcoming__more { display: inline-block; margin-top: 0.9rem; color: #fff; font-weight: 600; font-size: 0.92rem; }
+  .upcoming__more:hover { color: var(--gold-400); }
+
+  /* Divisions */
+  .lineup { list-style: none; padding: 0; margin: 0; }
+  .lineup li { margin: 0; border-top: 1px solid var(--line); }
+  .lineup a { display: grid; grid-template-columns: 7.5rem 6.5rem minmax(0, 1fr) 3.5rem 16px; align-items: center; gap: 12px; min-height: 44px; padding: 0.7rem 0.25rem; text-decoration: none; color: var(--ink); }
   .lineup a:hover { background: var(--green-50); }
-  .lineup a:hover .lineup__name { color: var(--green-700); }
-  .lineup__name { font-family: var(--font-display); font-weight: 700; font-size: 1.9rem; text-transform: uppercase; line-height: 1; color: var(--green-900); }
-  .lineup__ages { font-weight: 700; font-variant-numeric: tabular-nums; }
-  .lineup__fmt, .lineup__field { color: var(--muted); font-size: 0.95rem; }
-  .lineup .arrow { color: var(--green-700); justify-self: end; }
-
-  /* News + parks */
-  .home-split { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
-  .news-list { border-top: 3px solid var(--ink); }
-  .parks { list-style: none; margin: 0 0 0.75rem; padding: 0; border-top: 3px solid var(--ink); }
-  .parks li { margin: 0; border-bottom: 1px solid var(--line); }
-  .parks a { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.8rem 0; text-decoration: none; color: var(--ink); }
-  .parks a:hover .parks__name { color: var(--green-700); text-decoration: underline; }
-  .parks__name { font-weight: 600; }
-  .parks__divs { font-size: 0.88rem; color: var(--muted); text-align: right; }
+  .lineup__name { font-family: var(--font-display); font-weight: 700; font-size: 1.4rem; text-transform: uppercase; line-height: 1.1; color: var(--green-800); }
+  .lineup__ages { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .lineup__fmt { font-size: 0.9rem; color: var(--muted); }
+  .lineup__fee { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .chev { color: var(--green-800); }
 
   /* Volunteer band */
-  .band { background: var(--green-50); border-top: 1px solid var(--green-100); border-bottom: 1px solid var(--green-100); padding: clamp(36px, 6vw, 64px) 0; }
-  .band + .section { padding-top: clamp(40px, 7vw, 80px); }
-  .band__inner { display: grid; grid-template-columns: 1.6fr 1fr; gap: 2rem; align-items: end; }
-  .band p:not(.eyebrow) { color: #2f3a33; max-width: 58ch; margin: 0; }
-  .band .btn-row { justify-content: flex-end; }
+  .band { background: var(--green-100); margin-bottom: 48px; }
+  .band__inner { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; padding-top: 36px; padding-bottom: 36px; }
+  .band__inner > div:first-child { flex: 1 1 520px; }
+  .band h2 { color: var(--green-800); }
+  .band p { margin: 0; max-width: 40em; }
+  .btn--outline { border-color: var(--green-800); color: var(--green-800); background: transparent; }
+  .btn--outline:hover { background: var(--green-800); color: #fff; }
 
-  /* Sponsors: one shared-border grid */
-  .sponsors { list-style: none; padding: 0; margin: 0 0 1.5rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line-strong); border: 1px solid var(--line-strong); }
+  /* Parks */
+  .parks { list-style: none; margin: 0; padding: 0; }
+  .parks li { margin: 0; border-top: 1px solid var(--line); }
+  .parks a { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 44px; padding: 0.6rem 0; text-decoration: none; color: var(--ink); }
+  .parks a:hover .parks__name { color: var(--green-700); text-decoration: underline; }
+  .parks__name { display: block; font-weight: 600; }
+  .parks__meta { font-size: 0.85rem; color: var(--muted); }
+  .parks__dir { font-size: 0.9rem; font-weight: 600; color: var(--green-800); white-space: nowrap; }
+
+  /* Sponsors */
+  .sponsors { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .sponsors li { margin: 0; }
-  .sponsors a { display: flex; align-items: center; justify-content: center; height: 104px; padding: 0.75rem; background: #fff; }
-  .sponsors a:hover { background: var(--green-50); }
-  .sponsors img { max-height: 70px; width: auto; object-fit: contain; }
-  .store { display: flex; justify-content: space-between; align-items: center; gap: 1rem 2rem; flex-wrap: wrap; background: var(--gold-500); padding: 1.25rem 1.5rem; }
-  .store h3 { font-family: var(--font-display); font-size: 1.6rem; text-transform: uppercase; margin-bottom: 0.1rem; color: var(--green-950); }
-  .store p { margin: 0; color: var(--green-950); }
+  .sponsors a { display: flex; align-items: center; justify-content: center; height: 76px; padding: 0.6rem; background: #fff; border: 1px solid var(--line); }
+  .sponsors img { max-height: 52px; width: auto; object-fit: contain; filter: grayscale(1); opacity: 0.85; transition: filter .15s, opacity .15s; }
+  .sponsors a:hover img, .sponsors a:focus-visible img { filter: none; opacity: 1; }
 
   @media (max-width: 960px) {
-    .hero__grid, .home-split, .band__inner { grid-template-columns: 1fr; }
-    .band .btn-row { justify-content: flex-start; }
-    .lineup a { grid-template-columns: 9rem 6rem 1fr 1.5rem; }
-    .lineup__field { display: none; }
+    .hero__grid, .split, .split--even { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    /* On phones the photo leads, edge to edge, above the headline. */
+    .hero__grid { padding-top: 0; gap: 24px; }
+    .hero__media { order: -1; margin: 0 calc(-1 * var(--gutter)); grid-template-columns: 1fr; gap: 0; }
+    .hero__media img:not(.is-main) { display: none; }
+    .hero__media img.is-main, .hero__media--one img.is-main { grid-column: auto; height: clamp(220px, 45vw, 360px); }
+    .hero__media--empty { display: none; }
+    .hero__grid:has(.hero__media--empty) { padding-top: 24px; }
+    .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .fact { padding: 12px; }
   }
   @media (max-width: 640px) {
-    .lineup a { grid-template-columns: 1fr auto; grid-template-areas: "name ages" "fmt fmt"; row-gap: 0.25rem; }
-    .lineup__name { grid-area: name; font-size: 1.6rem; }
-    .lineup__ages { grid-area: ages; }
+    .lineup a { grid-template-columns: minmax(0, 1fr) auto 16px; grid-template-areas: "name fee chev" "fmt fmt chev"; row-gap: 0.1rem; }
+    .lineup__name { grid-area: name; }
+    .lineup__ages { display: none; }
     .lineup__fmt { grid-area: fmt; }
-    .lineup .arrow { display: none; }
-    .sponsors { grid-template-columns: repeat(2, 1fr); }
-    .hero .btn-row .btn { flex: 1 1 auto; }
+    .lineup__fee { grid-area: fee; }
+    .chev { grid-area: chev; }
+    .lineup__name::after { content: ' · ages ' attr(data-ages); }
+    .band .btn-row { width: 100%; }
+    .band .btn { flex: 1 1 140px; }
+    .upcoming { padding: 18px 16px; }
+    .lineup__name::after { font-size: 0.8em; color: var(--muted); }
   }
 </style>
