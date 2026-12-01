@@ -3,22 +3,13 @@
 // build time, then refreshed in the browser from /api/events (live, cached a
 // few minutes), so calendar changes show up without a rebuild.
 import { getEvents, calendarLinks } from '../lib/events';
+import { renderCompact } from '../lib/event-render';
 interface Props { limit?: number; dark?: boolean }
 const { limit = 3, dark = false } = Astro.props;
 const dates = (await getEvents()).slice(0, limit);
 ---
 <div class:list={['events', { 'events--dark': dark }]} data-events data-limit={limit}>
-  <ol class="dates" hidden={dates.length === 0}>
-    {dates.map((d) => (
-      <li>
-        <span class="dates__when">{d.when}</span>
-        <span class="dates__what">
-          <strong>{d.title}</strong>
-          {d.detail && <span>{d.detail}</span>}
-        </span>
-      </li>
-    ))}
-  </ol>
+  <ol class="dates" hidden={dates.length === 0} set:html={renderCompact(dates)} />
   <p class="dates__empty" hidden={dates.length > 0}>
     {calendarLinks
       ? <>Nothing on the calendar right now. <a href={calendarLinks.web} rel="noopener">See the league calendar</a>.</>
@@ -33,42 +24,20 @@ const dates = (await getEvents()).slice(0, limit);
 </div>
 
 <script>
-  type Ev = { when: string; title: string; detail?: string };
+  import { liveEvents } from '../lib/live-events';
+  import { renderCompact } from '../lib/event-render';
   const lists = document.querySelectorAll<HTMLElement>('[data-events]');
   if (lists.length) {
-    fetch('/api/events', { headers: { Accept: 'application/json' } })
-      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then(({ events }: { events: Ev[] }) => {
-        if (!Array.isArray(events)) return;
-        lists.forEach((root) => {
-          const ol = root.querySelector('ol')!;
-          const empty = root.querySelector<HTMLElement>('.dates__empty')!;
-          const shown = events.slice(0, Number(root.dataset.limit) || 3);
-          ol.replaceChildren(
-            ...shown.map((e) => {
-              const li = document.createElement('li');
-              const when = document.createElement('span');
-              when.className = 'dates__when';
-              when.textContent = e.when;
-              const what = document.createElement('span');
-              what.className = 'dates__what';
-              const title = document.createElement('strong');
-              title.textContent = e.title;
-              what.append(title);
-              if (e.detail) {
-                const detail = document.createElement('span');
-                detail.textContent = e.detail;
-                what.append(detail);
-              }
-              li.append(when, what);
-              return li;
-            }),
-          );
-          ol.hidden = shown.length === 0;
-          empty.hidden = shown.length > 0;
-        });
-      })
-      .catch(() => { /* keep the build-time list */ });
+    liveEvents().then((events) => {
+      if (!events) return; // keep the build-time list
+      lists.forEach((root) => {
+        const shown = events.slice(0, Number(root.dataset.limit) || 3);
+        const ol = root.querySelector('ol')!;
+        ol.innerHTML = renderCompact(shown); // escaped by renderCompact
+        ol.hidden = shown.length === 0;
+        root.querySelector<HTMLElement>('.dates__empty')!.hidden = shown.length > 0;
+      });
+    });
   }
 </script>
 
@@ -80,6 +49,8 @@ const dates = (await getEvents()).slice(0, limit);
   .events :global(.dates__when) { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; text-transform: uppercase; color: var(--green-700); line-height: 1.25; font-variant-numeric: tabular-nums; }
   .events :global(.dates__what) { display: flex; flex-direction: column; line-height: 1.4; }
   .events :global(.dates__what span) { color: var(--muted); font-size: 0.93rem; margin-top: 0.15rem; }
+  .events :global(.dates__title) { font-weight: 700; color: var(--ink); text-decoration: none; }
+  .events :global(.dates__title:hover) { color: var(--green-700); text-decoration: underline; }
   .dates__empty { margin: 0; color: var(--muted); }
   .dates__sub { display: flex; gap: 0.5rem; align-items: center; margin: 1rem 0 0; padding-top: 0.85rem; border-top: 1px solid var(--line); font-size: 0.9rem; }
   .dates__sub a { font-weight: 600; display: inline-block; padding: 0.35rem 0; }
@@ -87,6 +58,8 @@ const dates = (await getEvents()).slice(0, limit);
   .events--dark :global(.dates li), .events--dark .dates__sub { border-top-color: rgb(255 255 255 / 0.15); }
   .events--dark :global(.dates__when) { color: var(--gold-500); }
   .events--dark :global(.dates__what span), .events--dark .dates__empty { color: rgb(255 255 255 / 0.75); }
+  .events--dark :global(.dates__title) { color: #fff; }
+  .events--dark :global(.dates__title:hover) { color: var(--gold-400); }
   .events--dark .dates__empty a, .events--dark .dates__sub a { color: #fff; }
   .events--dark .dates__sub a:hover { color: var(--gold-400); }
 </style>

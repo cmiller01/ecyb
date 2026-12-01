@@ -75,14 +75,15 @@ While this is a demo, every page carries `<meta name="robots" content="noindex">
 
 ## Upcoming events
 
-The "Coming up" list on the home page and the season calendar on the registration page come from a public Google Calendar. Its ID is in **Site settings → Calendar**.
+The [/calendar](https://ecyb.org/calendar) page, the "Coming up" list on the home page and the short list on the registration page all come from a public Google Calendar. Its ID is in **Site settings → Calendar**.
 
 - To add, change or cancel an event, edit it in Google Calendar. The site picks it up within about five minutes, with no rebuild.
-- All-day events show as dates ("Jan 17", "Jan 23–24"). Timed events add the time, plus the location and the first line of the description if they have them. Repeating events work too.
+- The calendar page shows each event in full: date, time, location with a directions link, and the whole description, with links clickable. The short lists show one line per event, and each title links to its full entry.
+- All-day events show as dates ("Jan 17", "Jan 23–24"). Repeating events work too.
 - The calendar must be public: in Google Calendar, open its **Settings → Access permissions** and check **Make available to public**.
 - Families can subscribe from the links under the list, so changes reach their phones.
 
-How it works: each page is built with the events as they were at build time, and the browser then asks `/api/events` for the current list. That route, in `worker/index.ts`, reads the calendar's public iCal feed, parses it with `src/lib/calendar-feed.ts`, and caches the result for five minutes. If the calendar can't be reached, the page keeps the list it was built with. `pnpm dev` doesn't run the Worker, so to try the live route locally run `pnpm build` and then `pnpm exec wrangler dev`.
+How it works: each page is built with the events as they were at build time, and the browser then asks `/api/events` for the current list. That route, in `worker/index.ts`, reads the calendar's public iCal feed, parses it with `src/lib/calendar-feed.ts` (`src/lib/event-render.ts` draws the HTML), and caches the result for five minutes. If the calendar can't be reached, the page keeps the list it was built with. `pnpm dev` doesn't run the Worker, so to try the live route locally run `pnpm build` and then `pnpm exec wrangler dev`.
 
 ## Set up Pages CMS for editors
 

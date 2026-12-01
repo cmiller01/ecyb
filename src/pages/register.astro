@@ -46,8 +46,9 @@ import { site, divisions, volunteer } from '../lib/data';
       <div class="side">
         <DivisionFinder id="age" headingLevel="h3" />
         <div class="card" id="dates">
-          <h3>Season calendar</h3>
-          <KeyDates limit={12} />
+          <h3>Coming up</h3>
+          <KeyDates limit={5} />
+          <p class="small" style="margin:1rem 0 0"><a href="/calendar"><strong>Full calendar</strong> <span class="arrow" aria-hidden="true"></span></a></p>
         </div>
       </div>
     </div>

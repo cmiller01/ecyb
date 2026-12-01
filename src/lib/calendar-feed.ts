@@ -3,12 +3,9 @@
 // live events at /api/events (worker/index.ts), so keep it free of Node-only
 // and Astro-only imports.
 import ICAL from 'ical.js';
+import type { LeagueEvent } from './event-render';
 
-export interface LeagueEvent {
-  when: string; // "Jan 17", "Jan 23–24"
-  title: string;
-  detail?: string; // time, place and description, on one line
-}
+export type { LeagueEvent };
 
 const TZ = 'America/Los_Angeles';
 const WINDOW_DAYS = 400;
@@ -48,21 +45,42 @@ const clock = (date: Date) =>
     .replace(' AM', 'am')
     .replace(' PM', 'pm');
 
-// Google descriptions can hold HTML. Keep the first line of plain text.
-const plain = (s = '') =>
-  s
+const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const weekday = (a: Ymd) => WEEKDAYS[new Date(Date.UTC(a.y, a.m - 1, a.d)).getUTCDay()];
+const iso = (a: Ymd) => `${a.y}-${String(a.m).padStart(2, '0')}-${String(a.d).padStart(2, '0')}`;
+const slug = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
+
+// Google descriptions can hold HTML. Turn it into plain text, keeping line
+// breaks, list bullets and link addresses.
+function plainText(s = '') {
+  return s
+    .replace(/\r\n?/g, '\n')
+    .replace(/<a\s[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi, (_, href: string, label: string) => {
+      const text = label.replace(/<[^>]+>/g, '').trim();
+      const bare = (u: string) => u.replace(/^(https?:\/\/|mailto:)/, '').replace(/\/$/, '');
+      if (!text || bare(text) === bare(href)) return href.replace(/^mailto:/, '');
+      return `${text} (${href.replace(/^mailto:/, '')})`;
+    })
     .replace(/<br\s*\/?>/gi, '\n')
-    .replace(/<\/(p|div|li)>/gi, '\n')
+    .replace(/<li[^>]*>/gi, '\n• ')
+    .replace(/<\/(p|div|ul|ol|h\d)>/gi, '\n\n')
     .replace(/<[^>]+>/g, '')
     .replace(/&nbsp;/g, ' ')
-    .replace(/&amp;/g, '&')
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
     .replace(/&quot;/g, '"')
     .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, '&')
     .split('\n')
     .map((l) => l.trim())
-    .find(Boolean) ?? '';
+    .join('\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim()
+    .slice(0, 2000);
+}
+
+const firstLine = (text: string) => text.split('\n').find(Boolean)?.replace(/^• /, '') ?? '';
 
 const firstPart = (loc = '') => loc.split(',')[0].trim();
 
@@ -121,12 +139,27 @@ function occurrences(ics: string, now: Date): Occurrence[] {
 }
 
 function toLeagueEvent(o: Occurrence): LeagueEvent {
-  const bits: string[] = [];
-  if (!o.allDay) bits.push(sameDay(o.startYmd, o.lastYmd) ? `${clock(o.start)}–${clock(o.end)}` : clock(o.start));
-  if (o.location) bits.push(firstPart(o.location));
-  const desc = plain(o.description);
-  if (desc) bits.push(desc);
-  return { when: dayRange(o.startYmd, o.lastYmd), title: o.title.trim() || 'League event', detail: bits.join(' · ') || undefined };
+  const multiDay = !sameDay(o.startYmd, o.lastYmd);
+  const time = o.allDay ? undefined : multiDay ? `Starts ${clock(o.start)}` : `${clock(o.start)}–${clock(o.end)}`;
+  const location = o.location.trim().replace(/,\s*USA$/, '') || undefined;
+  const description = plainText(o.description) || undefined;
+
+  const bits = [time, location && firstPart(location), description && firstLine(description)].filter(Boolean);
+  const a = o.startYmd, b = o.lastYmd;
+  return {
+    id: `${slug(o.title) || 'event'}-${iso(a)}`,
+    when: dayRange(a, b),
+    title: o.title.trim() || 'League event',
+    detail: bits.join(' · ') || undefined,
+    month: `${MONTH_NAMES[a.m - 1]} ${a.y}`,
+    mon: MONTHS[a.m - 1],
+    day: !multiDay ? `${a.d}` : a.m === b.m ? `${a.d}–${b.d}` : `${a.d}–${MONTHS[b.m - 1]} ${b.d}`,
+    weekday: multiDay ? `${weekday(a)}–${weekday(b)}` : weekday(a),
+    time,
+    location,
+    mapUrl: location ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location)}` : undefined,
+    description,
+  };
 }
 
 export function upcoming(ics: string, now = new Date(), max = 40): LeagueEvent[] {
@@ -134,7 +167,8 @@ export function upcoming(ics: string, now = new Date(), max = 40): LeagueEvent[]
     .filter((o) => o.end > now)
     .sort((a, b) => a.start.getTime() - b.start.getTime())
     .slice(0, max)
-    .map(toLeagueEvent);
+    .map(toLeagueEvent)
+    .map((e, i, all) => (all.findIndex((x) => x.id === e.id) < i ? { ...e, id: `${e.id}-${i}` } : e));
 }
 
 export async function fetchEvents(id: string, init?: RequestInit, max?: number): Promise<LeagueEvent[]> {
