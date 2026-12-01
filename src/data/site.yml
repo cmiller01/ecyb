@@ -1,7 +1,7 @@
 # Site-wide settings. Edit in Pages CMS under "Site settings".
 name: El Cerrito Youth Baseball
 short_name: ECYB
-tagline: Volunteer-run PONY baseball for boys and girls 5–14 in El Cerrito and the East Bay. Every kid makes a team, and the games are worth winning.
+tagline: Volunteer-run PONY baseball for kids 5–14 in El Cerrito and the surrounding East Bay.
 season_label: Spring 2027
 # League age = player age on April 30 of this year (PONY cutoff).
 season_year: 2027

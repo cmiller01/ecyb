@@ -8,13 +8,6 @@ import { site, divisions, sponsors, fields, mapsUrl } from '../lib/data';
 const posts = (await getCollection('news', ({ data }) => !data.draft))
   .sort((a, b) => Number(b.data.pinned) - Number(a.data.pinned) || b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 3);
-
-const quick = [
-  { href: '/register', k: 'Register', d: 'Fees, deadlines, financial aid' },
-  { href: '/fields', k: 'Fields', d: 'Where we play, rainouts' },
-  { href: '/rules', k: 'Rules', d: 'Rulebooks, policies, forms' },
-  { href: '/volunteer', k: 'Volunteer', d: 'Hours, jobs, umpiring' },
-];
 ---
 <Base>
   <section class="hero">
@@ -22,7 +15,7 @@ const quick = [
       <div class="hero__copy">
         <p class="eyebrow">{site.season_label} · Registration open</p>
         <h1>El Cerrito Youth Baseball</h1>
-        <p class="hero__lead">A volunteer-run league for boys and girls ages 5 to 14. First season or getting ready for high school ball, every player gets a team, and we draft for balance so the games are close and worth winning.</p>
+        <p class="hero__lead">ECYB is a volunteer-run league for boys and girls ages 5–14. We teach the game, keep teams balanced, and make sure every kid gets to play.</p>
         <div class="btn-row">
           <a class="btn btn--gold" href={site.links.register} rel="noopener">Register for {site.season_year}</a>
           <a class="btn btn--ghost" href="/register#age">Find your division</a>
@@ -33,42 +26,6 @@ const quick = [
         <KeyDates limit={5} dark />
         <a class="board__more" href="/register#dates">Full season calendar <span class="arrow" aria-hidden="true"></span></a>
       </aside>
-    </div>
-  </section>
-
-  <div class="wrap"><nav class="quick" aria-label="Quick links">
-    {quick.map((q) => (
-      <a href={q.href}>
-        <span class="quick__k">{q.k} <span class="arrow" aria-hidden="true"></span></span>
-        <span class="quick__d">{q.d}</span>
-      </a>
-    ))}
-  </nav></div>
-
-  <section class="section">
-    <div class="wrap ethos">
-      <div class="ethos__head">
-        <p class="eyebrow">How we play</p>
-        <h2>Everyone plays.<br />We still keep score.</h2>
-      </div>
-      <div class="ethos__col">
-        <h3>Open to everyone</h3>
-        <ul>
-          <li>No experience needed. Shetland starts from zero.</li>
-          <li>Girls and boys play in every division.</li>
-          <li>Evaluations balance teams. They aren't for cutting players.</li>
-          <li>Financial aid for families who need it.</li>
-        </ul>
-      </div>
-      <div class="ethos__col">
-        <h3>Built to compete</h3>
-        <ul>
-          <li>Teams are drafted to stay even, so every game is a real one.</li>
-          <li>Standings, playoffs and trophies from Pinto up.</li>
-          <li>All-Star and tournament teams for players who want more.</li>
-          <li>PONY field sizes that grow with the players.</li>
-        </ul>
-      </div>
     </div>
   </section>
 
@@ -175,22 +132,6 @@ const quick = [
   .board__more { display: inline-block; margin-top: 1rem; color: #fff; font-weight: 600; font-size: 0.92rem; }
   .board__more:hover { color: var(--gold-400); }
 
-  /* Quick links: one ruled strip */
-  .quick { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line-strong); }
-  .quick a { display: flex; flex-direction: column; gap: 0.15rem; padding: 1.25rem 1.25rem 1.2rem; text-decoration: none; color: var(--ink); border-left: 1px solid var(--line-strong); }
-  .quick a:first-child { border-left: 0; padding-left: 0; }
-  .quick a:hover { background: var(--green-50); }
-  .quick a:hover .quick__k { color: var(--green-700); }
-  .quick__k { font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; text-transform: uppercase; color: var(--green-900); letter-spacing: 0.01em; }
-  .quick__d { color: var(--muted); font-size: 0.93rem; }
-
-  /* How we play */
-  .ethos { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: start; }
-  .ethos h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin: 0; }
-  .ethos__col h3 { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.06em; font-size: 1.05rem; color: var(--green-700); padding-bottom: 0.6rem; border-bottom: 3px solid var(--ink); margin-bottom: 0; }
-  .ethos__col ul { list-style: none; padding: 0; margin: 0; }
-  .ethos__col li { margin: 0; padding: 0.7rem 0; border-bottom: 1px solid var(--line); line-height: 1.45; }
-
   /* Divisions as a lineup card */
   .lineup { list-style: none; padding: 0; margin: 0; border-top: 3px solid var(--ink); }
   .lineup li { margin: 0; border-bottom: 1px solid var(--line-strong); }
@@ -232,18 +173,10 @@ const quick = [
   @media (max-width: 960px) {
     .hero__grid, .home-split, .band__inner { grid-template-columns: 1fr; }
     .band .btn-row { justify-content: flex-start; }
-    .ethos { grid-template-columns: 1fr 1fr; }
-    .ethos__head { grid-column: 1 / -1; }
     .lineup a { grid-template-columns: 9rem 6rem 1fr 1.5rem; }
     .lineup__field { display: none; }
   }
   @media (max-width: 640px) {
-    .quick { grid-template-columns: 1fr 1fr; border-bottom: 0; }
-    .quick a, .quick a:first-child { border-left: 0; padding: 1rem 0.25rem; border-bottom: 1px solid var(--line-strong); }
-    .quick a:nth-child(even) { border-left: 1px solid var(--line-strong); padding-left: 1rem; }
-    .quick__k { font-size: 1.25rem; }
-    .quick__d { font-size: 0.85rem; line-height: 1.35; }
-    .ethos { grid-template-columns: 1fr; }
     .lineup a { grid-template-columns: 1fr auto; grid-template-areas: "name ages" "fmt fmt"; row-gap: 0.25rem; }
     .lineup__name { grid-area: name; font-size: 1.6rem; }
     .lineup__ages { grid-area: ages; }
