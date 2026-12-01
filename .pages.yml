@@ -8,34 +8,6 @@ media:
   output: /uploads
 
 content:
-  # ---------------------------------------------------------------- Field status
-  - name: field-status
-    label: Field status
-    type: file
-    path: src/data/field-status.yml
-    description: Update on rain days. Set "Last updated" to now when you change anything.
-    fields:
-      - name: updated
-        label: Last updated
-        type: date
-        options: { time: true }
-        required: true
-      - name: message
-        label: Message (optional)
-        type: text
-      - name: parks
-        label: Parks
-        type: object
-        list: true
-        fields:
-          - { name: park, label: Park, type: string, required: true }
-          - name: status
-            label: Status
-            type: select
-            options: { values: [open, closed, check] }
-            required: true
-          - { name: note, label: Note (optional), type: string }
-
   # ------------------------------------------------------------------------ News
   - name: news
     label: News

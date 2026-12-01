@@ -1,7 +1,7 @@
 ---
 title: Spring 2027 registration is open
 date: 2026-11-01
-summary: Shetland is $175, Pinto through Pony is $300. Registration for Pinto–Pony closes January 17.
+summary: All five divisions are open. Pinto through Pony closes January 17; Shetland closes February 1.
 pinned: true
 ---
 

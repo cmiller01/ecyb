@@ -154,13 +154,6 @@ a:hover .arrow::after, .arrow:hover::after { transform: translateX(2px); }
 .tag { display: inline-block; font-size: 0.8rem; font-weight: 700; padding: 0.2em 0.6em; border-radius: 999px; background: var(--green-50); color: var(--green-800); border: 1px solid var(--green-100); }
 .tag--gold { background: var(--gold-100); color: #6b4300; border-color: #f7dfae; }
 
-/* Status dots */
-.status { display: inline-flex; align-items: center; gap: 0.45em; font-weight: 700; font-size: 0.92rem; }
-.status::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: currentColor; flex: none; }
-.status--open { color: var(--green-600); }
-.status--closed { color: var(--red-600); }
-.status--check { color: #b7791f; }
-
 /* Lists */
 .link-list { list-style: none; padding: 0; margin: 0; }
 .link-list li { margin: 0; border-top: 1px solid var(--line); }

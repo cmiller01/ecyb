@@ -17,7 +17,6 @@ function load<T = any>(name: string): T {
 }
 
 export const site = load('site');
-export const fieldStatus = load('field-status');
 export const fields = load('fields');
 export const divisions = load('divisions').divisions as any[];
 export const board = load('board');
@@ -31,20 +30,3 @@ export const mapsUrl = (address: string) =>
 
 export const isExternal = (url = '') => /^https?:\/\//.test(url);
 
-/** Parse a date/time string. Strings without a timezone are treated as Pacific time. */
-export function parsePacific(value: string | Date): Date {
-  if (value instanceof Date) return value;
-  const s = String(value).trim().replace(' ', 'T');
-  if (/[zZ]$|[+-]\d\d:?\d\d$/.test(s)) return new Date(s);
-  const [d, t = '00:00'] = s.split('T');
-  const [y, mo, da] = d.split('-').map(Number);
-  const [h, mi, se = 0] = t.split(':').map(Number);
-  const guess = Date.UTC(y, mo - 1, da, h, mi, se);
-  const parts = new Intl.DateTimeFormat('en-US', {
-    timeZone: 'America/Los_Angeles', hourCycle: 'h23',
-    year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit',
-  }).formatToParts(new Date(guess));
-  const get = (k: string) => Number(parts.find((p) => p.type === k)?.value);
-  const asLA = Date.UTC(get('year'), get('month') - 1, get('day'), get('hour'), get('minute'), get('second'));
-  return new Date(guess - (asLA - guess));
-}

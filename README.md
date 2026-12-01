@@ -8,7 +8,6 @@ Nothing on the site needs a server or database. Content lives in YAML and Markdo
 
 | What | File | Pages CMS section |
 | --- | --- | --- |
-| Field status (rain days) | `src/data/field-status.yml` | Field status |
 | News posts | `src/content/news/*.md` | News |
 | Announcement bar, links, contacts, key dates | `src/data/site.yml` | Site settings |
 | Divisions, fees, deadlines | `src/data/divisions.yml` | Divisions & fees |
@@ -55,8 +54,6 @@ While this is a demo, every page carries `<meta name="robots" content="noindex">
 2. Install the Pages CMS GitHub app on this repo when prompted.
 3. Open the repo. The editing forms come from `.pages.yml`.
 4. To add editors who don't use GitHub, go to **Settings → Collaborators** and invite them by email. They sign in with a magic link and never see git.
-
-On a rain day, open **Field status**, change parks to `closed`, set **Last updated** to now, and save. The site updates in about a minute.
 
 ## Notes for cutover
 
