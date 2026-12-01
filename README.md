@@ -25,19 +25,25 @@ Registration, the team store and donations stay on their existing services (Spor
 
 ## Local development
 
+The project uses pnpm. The version is pinned in `package.json`, and Corepack, which ships with Node, will fetch it for you:
+
 ```bash
-npm install
+corepack enable
 ```
 
 ```bash
-npm run dev
+pnpm install
 ```
 
 ```bash
-npm run build
+pnpm dev
 ```
 
-`npm run dev` serves the site at http://localhost:4321. `npm run build` writes the site to `dist/`.
+```bash
+pnpm build
+```
+
+`pnpm dev` serves the site at http://localhost:4321. `pnpm build` writes the site to `dist/`.
 
 ## Deploy on Cloudflare Workers
 
@@ -46,18 +52,19 @@ The site deploys as a Cloudflare Worker with static assets, which Cloudflare rec
 **Automatic deploys from GitHub (recommended):**
 
 1. In the Cloudflare dashboard, go to **Workers & Pages → Create → Import a repository** and pick this repo.
-2. Set the build command to `npm run build` and the deploy command to `npx wrangler deploy`.
-3. Every push to `main` deploys to `ecyb.<your-subdomain>.workers.dev`. Other branches get preview URLs.
-4. At cutover, go to **Settings → Domains & Routes** and add `ecyb.org` as a custom domain.
+2. Set the build command to `pnpm run build` and the deploy command to `pnpm exec wrangler deploy`. Cloudflare picks up pnpm from `pnpm-lock.yaml` and the version from `packageManager`.
+3. Under **Settings → Build → Branch control**, enable builds for non-production branches and set their deploy command to `pnpm exec wrangler preview`.
+4. Every push to `main` deploys to `ecyb.<your-subdomain>.workers.dev`, and every other branch gets its own preview URL. `wrangler preview` needs the `previews` block in `wrangler.jsonc`, which is already there.
+5. At cutover, go to **Settings → Domains & Routes** and add `ecyb.org` as a custom domain.
 
 **Manual deploy from your machine:**
 
 ```bash
-npx wrangler login
+pnpm exec wrangler login
 ```
 
 ```bash
-npm run deploy
+pnpm run deploy
 ```
 
 While this is a demo, every page carries `<meta name="robots" content="noindex">` so search engines won't index it. Remove that tag in `src/layouts/Base.astro` when the domain is cut over.
