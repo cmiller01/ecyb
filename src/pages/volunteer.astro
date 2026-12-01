@@ -4,7 +4,7 @@ import PageHead from '../components/PageHead.astro';
 import { site, volunteer, board } from '../lib/data';
 const v = volunteer;
 ---
-<Base title="Volunteer" description="How ECYB's parent volunteer requirement works, jobs that count, and sign-up sheets.">
+<Base title="Volunteer" description="How ECYB's parent volunteer requirement works, and the jobs that count.">
   <PageHead eyebrow="Volunteer" title="It takes every family" intro="ECYB has no paid staff. Each family helps a little, and the league runs." />
 
   <section class="section">
@@ -23,22 +23,7 @@ const v = volunteer;
           <span>when your hours are done and league uniforms are returned</span>
         </div>
       </div>
-      <p class="muted small" style="margin-top:1rem; max-width:70ch">Don't wait — there are more jobs early in the season. Hours only count for listed roles; informally helping another volunteer doesn't. Prefer not to? You can opt out of league hours for an extra ${v.deposit}, but please still help your team.</p>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <h2>Sign up</h2>
-      <div class="grid grid-2">
-        {v.signups.map((s: any) => (
-          <a class="signup card" href={s.url} rel="noopener">
-            <span class="signup__t">{s.title} <span class="ext" aria-hidden="true"></span></span>
-            <span class="muted">{s.detail}</span>
-          </a>
-        ))}
-      </div>
-      <p class="small muted" style="margin-top:0.75rem">No SignUpGenius account needed. You can take more than one slot.</p>
+      <p class="muted small" style="margin-top:1rem; max-width:70ch">Choose your jobs when you register, or ask your team business manager. Don't wait — there are more jobs early in the season. Hours only count for listed roles; informally helping another volunteer doesn't. Prefer not to? You can opt out of league hours for an extra ${v.deposit}, but please still help your team.</p>
     </div>
   </section>
 
@@ -94,9 +79,6 @@ const v = volunteer;
 <style>
   .stat { display: flex; flex-direction: column; gap: 0.3rem; }
   .stat__n { font-family: var(--font-display); font-weight: 700; font-size: 2.6rem; color: var(--green-800); line-height: 1; }
-  .signup { display: flex; flex-direction: column; gap: 0.35rem; text-decoration: none; color: var(--ink); border-top: 4px solid var(--gold-500); transition: box-shadow .15s, transform .15s; }
-  .signup:hover { box-shadow: var(--shadow); transform: translateY(-2px); color: var(--ink); }
-  .signup__t { font-weight: 700; font-size: 1.2rem; color: var(--green-800); }
   .cats { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 3rem; }
   @media (max-width: 760px) { .cats { grid-template-columns: 1fr; } }
   .cat h3 { font-size: 1.25rem; margin-bottom: 0.15rem; }

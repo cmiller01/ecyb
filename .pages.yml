@@ -206,14 +206,6 @@ content:
       - { name: hours, label: Hours per family, type: number }
       - { name: shetland_hours, label: Hours for Shetland-only families, type: number }
       - { name: extra_player_hours, label: Extra hours per additional player, type: number }
-      - name: signups
-        label: Sign-up sheets
-        type: object
-        list: true
-        fields:
-          - { name: title, label: Title, type: string }
-          - { name: detail, label: Detail, type: string }
-          - { name: url, label: URL, type: string }
       - name: categories
         label: Job categories
         type: object

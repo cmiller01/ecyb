@@ -3,14 +3,6 @@ hours: 10
 shetland_hours: 5
 extra_player_hours: 3
 
-signups:
-  - title: Team jobs
-    detail: Business manager, scorekeeper, field prep, party, photos and more. Hours only count if you sign up here.
-    url: https://www.signupgenius.com/go/10C0D45ACAB2AAAFD0-team
-  - title: Opening Day
-    detail: Parade, hot dog barbecue, setup and cleanup shifts.
-    url: https://www.signupgenius.com/go/10c0d45acab2aaafd0-opening1
-
 categories:
   - name: Full credit
     blurb: Covers your entire requirement — no hours to track.

@@ -21,7 +21,7 @@ Nothing on the site needs a server or database. Content lives in YAML and Markdo
 
 Page layouts are in `src/pages/`, shared pieces are in `src/components/`, and all styling is in `src/styles/global.css`, which also defines the color tokens.
 
-Registration, the team store, donations and volunteer sign-ups stay on their existing services (Sports Connect, SquadLocker, PayPal, SignUpGenius). The site links out to them, and the URLs are set in **Site settings → Links**.
+Registration, the team store and donations stay on their existing services (Sports Connect, SquadLocker, PayPal). The site links out to them, and the URLs are set in **Site settings → Links**.
 
 ## Local development
 
