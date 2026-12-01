@@ -2,8 +2,8 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  // Update when the domain is cut over.
-  site: 'https://ecyb.pages.dev',
+  // Used for canonical and social-preview URLs.
+  site: 'https://ecyb.org',
   trailingSlash: 'ignore',
   build: { format: 'directory' },
 });
