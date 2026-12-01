@@ -88,10 +88,16 @@ How it works: each page is built with the events as they were at build time, and
 
 ## Set up Pages CMS for editors
 
-1. Go to https://app.pagescms.org and sign in with GitHub.
-2. Install the Pages CMS GitHub app on this repo when prompted.
+The hosted Pages CMS app is free, with no stated limit on editors.
+
+1. Go to https://app.pagescms.org and sign in with GitHub. You need write access to this repo.
+2. Install the Pages CMS GitHub App on this repo when prompted.
 3. Open the repo. The editing forms come from `.pages.yml`.
-4. To add editors who don't use GitHub, go to **Settings → Collaborators** and invite them by email. They sign in with a magic link and never see git.
+4. To add editors, open the project and go to **Collaborators → Invite collaborator**, then enter their email addresses. Editors don't need a GitHub account. They get an invite email and must sign in with the address it was sent to. Try it first by inviting a second address of your own.
+
+Editors can create, edit and delete anything the forms show, and upload images and PDFs. They can't change the configuration or invite anyone else.
+
+Each save is a commit straight to `main`, so the live site updates about a minute later. Commits record the editor's name and email (`settings.commit.identity: user` in `.pages.yml`). If an edit breaks the build, Cloudflare keeps the previous version live and CI flags the failure.
 
 ## Notes for cutover
 
