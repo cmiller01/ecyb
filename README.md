@@ -1,5 +1,8 @@
 # ecyb.org — El Cerrito Youth Baseball
 
+[![CI](https://github.com/cmiller01/ecyb/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/cmiller01/ecyb/actions/workflows/ci.yml)
+[![Live site](https://img.shields.io/website?url=https%3A%2F%2Fecyb.christian-david-miller.workers.dev&label=live%20site&logo=cloudflare&logoColor=white&up_color=F38020&up_message=open)](https://ecyb.christian-david-miller.workers.dev/)
+
 A static site for El Cerrito Youth Baseball built with [Astro](https://astro.build). It's hosted on Cloudflare Workers (static assets), and volunteers edit it through [Pages CMS](https://pagescms.org).
 
 Nothing on the site needs a server or database. Content lives in YAML and Markdown files in this repo. Each edit is a commit, and Cloudflare rebuilds the site in about a minute.
@@ -54,7 +57,7 @@ The site deploys as a Cloudflare Worker with static assets, which Cloudflare rec
 1. In the Cloudflare dashboard, go to **Workers & Pages → Create → Import a repository** and pick this repo.
 2. Set the build command to `pnpm run build` and the deploy command to `pnpm exec wrangler deploy`. Cloudflare picks up pnpm from `pnpm-lock.yaml` and the version from `packageManager`.
 3. Under **Settings → Build → Branch control**, enable builds for non-production branches and set their deploy command to `pnpm exec wrangler preview`.
-4. Every push to `main` deploys to `ecyb.<your-subdomain>.workers.dev`, and every other branch gets its own preview URL. `wrangler preview` needs the `previews` block in `wrangler.jsonc`, which is already there.
+4. Every push to `main` deploys to [ecyb.christian-david-miller.workers.dev](https://ecyb.christian-david-miller.workers.dev/), and every other branch gets its own preview URL. `wrangler preview` needs the `previews` block in `wrangler.jsonc`, which is already there.
 5. At cutover, go to **Settings → Domains & Routes** and add `ecyb.org` as a custom domain.
 
 **Manual deploy from your machine:**
