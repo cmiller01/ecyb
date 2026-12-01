@@ -1,0 +1,24 @@
+# Field status. Update this from your phone in Pages CMS on rain days.
+# status options: open | closed | check
+# The site rebuilds automatically about a minute after you save.
+updated: 2026-12-01T08:00
+message: "Off-season. Fields are open for winter clinics. On rain days the City makes weekday calls; division presidents email teams by 8am on weekends."
+parks:
+  - park: Cerrito Vista Park
+    status: open
+    note: ""
+  - park: Tassajara Park
+    status: open
+    note: ""
+  - park: Harding Park
+    status: open
+    note: ""
+  - park: Central Park
+    status: open
+    note: ""
+  - park: Castro Park
+    status: open
+    note: ""
+  - park: Canyon Trail Park
+    status: open
+    note: ""

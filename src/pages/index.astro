@@ -1,0 +1,221 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import KeyDates from '../components/KeyDates.astro';
+import FieldStatus from '../components/FieldStatus.astro';
+import NewsCard from '../components/NewsCard.astro';
+import { site, divisions, sponsors } from '../lib/data';
+
+const posts = (await getCollection('news', ({ data }) => !data.draft))
+  .sort((a, b) => Number(b.data.pinned) - Number(a.data.pinned) || b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+---
+<Base>
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow">{site.season_label} · Registration open</p>
+        <h1>Neighborhood baseball, run by neighbors.</h1>
+        <p class="hero__lead">ECYB is a volunteer-run league for boys and girls ages 5–14. We teach the game, keep teams balanced, and make sure every kid gets to play.</p>
+        <div class="btn-row">
+          <a class="btn btn--gold" href={site.links.register} rel="noopener">Register for {site.season_year}</a>
+          <a class="btn btn--ghost" href="/register#age">Find your division</a>
+        </div>
+      </div>
+      <aside class="hero__card card" aria-labelledby="dates-h">
+        <h2 id="dates-h" class="hero__card-h">Coming up</h2>
+        <KeyDates limit={5} />
+        <a class="small arrow-link" href="/register#dates">Full season calendar <span class="arrow" aria-hidden="true"></span></a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section quick-section">
+    <div class="wrap">
+      <div class="quick grid grid-4">
+        <a class="quick__item" href="/register">
+          <span class="quick__k">Register</span>
+          <span class="quick__d">Fees, deadlines, financial aid</span>
+        </a>
+        <a class="quick__item" href="/fields">
+          <span class="quick__k">Field status</span>
+          <span class="quick__d">Rainouts and park addresses</span>
+        </a>
+        <a class="quick__item" href="/rules">
+          <span class="quick__k">Rules</span>
+          <span class="quick__d">Rulebooks, policies, forms</span>
+        </a>
+        <a class="quick__item" href="/volunteer">
+          <span class="quick__k">Volunteer</span>
+          <span class="quick__d">Jobs and sign-up sheets</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Five divisions</p>
+          <h2>Grouped by age, from tee-ball to 90-foot bases</h2>
+        </div>
+        <a href="/divisions">Compare divisions <span class="arrow" aria-hidden="true"></span></a>
+      </div>
+      <ol class="divs">
+        {divisions.map((d: any) => (
+          <li>
+            <a href={`/divisions#${d.name.toLowerCase()}`}>
+              <span class="divs__ages">Ages {d.min_age}–{d.max_age}</span>
+              <span class="divs__name">{d.name}</span>
+              <span class="divs__fmt" data-ages={`Ages ${d.min_age}–${d.max_age}`}>{d.format}</span>
+              <span class="divs__fee">${d.fee}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap home-split">
+      <div>
+        <div class="section-head">
+          <h2>News</h2>
+          <a href="/news">All news <span class="arrow" aria-hidden="true"></span></a>
+        </div>
+        <div class="grid">
+          {posts.map((post) => <NewsCard post={post} />)}
+        </div>
+      </div>
+      <div>
+        <div class="section-head">
+          <h2>Fields</h2>
+          <a href="/fields">Rainout policy <span class="arrow" aria-hidden="true"></span></a>
+        </div>
+        <div class="card">
+          <FieldStatus compact />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="about-band">
+        <div>
+          <p class="eyebrow">About ECYB</p>
+          <h2>Every family pitches in</h2>
+          <p>No paid staff runs this league. Managers, coaches, field crews and the board are all parents, and most of our umpires are current and former ECYB players. That's what keeps fees low and the league feeling like a community.</p>
+          <div class="btn-row">
+            <a class="btn btn--green" href="/volunteer">How volunteering works</a>
+            <a class="btn btn--ghost" href="/about">Meet the board</a>
+          </div>
+        </div>
+        <dl class="facts">
+          <div><dt>Ages</dt><dd>5–14</dd></div>
+          <div><dt>Volunteer hours</dt><dd>10 <small>per family</small></dd></div>
+          <div><dt>Parks</dt><dd>6</dd></div>
+          <div><dt>Affiliated with</dt><dd>PONY · PCA</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Thank you</p>
+          <h2>Our sponsors</h2>
+        </div>
+        <a href="/support">Become a sponsor <span class="arrow" aria-hidden="true"></span></a>
+      </div>
+      <ul class="sponsors">
+        {sponsors.sponsors.map((s: any) => (
+          <li><a href={s.url} rel="noopener" title={s.name}><img src={s.logo} alt={s.name} /></a></li>
+        ))}
+      </ul>
+      <div class="store card">
+        <div>
+          <h3>Team store</h3>
+          <p class="muted">ECYB hats, hoodies and spirit wear in green and gold.</p>
+        </div>
+        <a class="btn btn--green" href={site.links.store} rel="noopener">Shop ECYB gear <span class="ext" aria-hidden="true"></span></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { background: var(--green-800); color: #fff; position: relative; overflow: hidden; }
+  .hero::before {
+    /* faint infield diamond */
+    content: ''; position: absolute; width: 560px; height: 560px; right: -140px; top: 50%;
+    transform: translateY(-50%) rotate(45deg);
+    border: 2px solid rgb(255 255 255 / 0.07);
+    box-shadow: inset 0 0 0 70px rgb(255 255 255 / 0.025);
+  }
+  .hero__grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(24px, 5vw, 64px); align-items: center; padding-top: clamp(40px, 7vw, 88px); padding-bottom: clamp(40px, 7vw, 88px); position: relative; }
+  .hero .eyebrow { color: var(--gold-500); }
+  .hero h1 { font-size: clamp(2.6rem, 6.4vw, 4.4rem); margin-bottom: 0.35em; max-width: 14ch; }
+  .hero__lead { font-size: clamp(1.08rem, 1.6vw, 1.22rem); color: rgb(255 255 255 / 0.86); max-width: 44ch; margin-bottom: 1.75rem; }
+  .hero__card { color: var(--ink); box-shadow: 0 20px 40px rgb(0 0 0 / 0.18); border: 0; }
+  .hero__card-h { font-size: 1.5rem; margin-bottom: 1rem; }
+  .arrow-link { display: inline-block; margin-top: 1rem; font-weight: 600; }
+
+  .quick-section { padding-top: clamp(24px, 4vw, 40px); }
+  .quick__item { display: flex; flex-direction: column; gap: 0.2rem; padding: 1.1rem 1.25rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); text-decoration: none; color: var(--ink); border-top: 4px solid var(--gold-500); transition: transform .15s, box-shadow .15s; }
+  .quick__item:hover { transform: translateY(-2px); box-shadow: var(--shadow); color: var(--ink); }
+  .quick__k { font-family: var(--font-display); font-weight: 700; font-size: 1.45rem; text-transform: uppercase; color: var(--green-800); }
+  .quick__d { color: var(--muted); font-size: 0.95rem; }
+
+  .divs { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.75rem; }
+  .divs li { margin: 0; }
+  .divs a { display: flex; flex-direction: column; height: 100%; padding: 1.1rem 1.1rem 1rem; border-radius: var(--radius-lg); background: var(--card); border: 1px solid var(--line); text-decoration: none; color: var(--ink); transition: border-color .15s, background-color .15s; }
+  .divs a:hover { border-color: var(--green-600); background: var(--green-50); }
+  .divs__ages { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .divs__name { font-family: var(--font-display); font-weight: 700; font-size: 2rem; color: var(--green-800); line-height: 1.1; margin: 0.15rem 0 0.25rem; }
+  .divs__fmt { font-size: 0.93rem; color: var(--muted); flex: 1; }
+  .divs__fee { font-weight: 700; margin-top: 0.75rem; }
+
+  .home-split { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(24px, 4vw, 48px); align-items: start; }
+
+  .about-band { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(24px, 5vw, 64px); align-items: center; background: var(--green-50); border-radius: 24px; padding: clamp(24px, 5vw, 56px); }
+  .about-band p:not(.eyebrow) { color: #2f3a33; max-width: 52ch; }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin: 0; background: var(--green-100); border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--green-100); }
+  .facts div { background: #fff; padding: 1.1rem 1.2rem; }
+  .facts dt { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
+  .facts dd { margin: 0.2rem 0 0; font-family: var(--font-display); font-weight: 700; font-size: 1.9rem; color: var(--green-800); line-height: 1.1; }
+  .facts small { font-family: var(--font-body); font-size: 0.85rem; font-weight: 500; color: var(--muted); }
+
+  .sponsors { list-style: none; padding: 0; margin: 0 0 1.5rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; }
+  .sponsors li { margin: 0; }
+  .sponsors a { display: flex; align-items: center; justify-content: center; height: 96px; padding: 0.75rem; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
+  .sponsors a:hover { border-color: var(--green-600); }
+  .sponsors img { max-height: 70px; width: auto; object-fit: contain; }
+  .store { display: flex; justify-content: space-between; align-items: center; gap: 1rem 2rem; flex-wrap: wrap; background: var(--gold-100); border-color: #f5dca8; }
+  .store h3 { font-family: var(--font-display); font-size: 1.6rem; margin-bottom: 0.2rem; }
+  .store p { margin: 0; }
+
+  @media (max-width: 900px) {
+    .hero__grid, .home-split, .about-band { grid-template-columns: 1fr; }
+    .divs { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .quick { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+    .quick__item { padding: 0.85rem 0.9rem; }
+    .quick__k { font-size: 1.2rem; }
+    .quick__d { font-size: 0.85rem; line-height: 1.35; }
+    .divs { grid-template-columns: 1fr; gap: 0; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; background: #fff; }
+    .divs li + li { border-top: 1px solid var(--line); }
+    .divs a { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "name fee" "fmt fee"; column-gap: 1rem; border: 0; border-radius: 0; padding: 0.8rem 1rem; }
+    .divs__ages { display: none; }
+    .divs__name { grid-area: name; font-size: 1.5rem; margin: 0; }
+    .divs__fmt { grid-area: fmt; font-size: 0.88rem; }
+    .divs__fmt::before { content: attr(data-ages) ' · '; font-weight: 600; color: var(--ink); }
+    .divs__fee { grid-area: fee; align-self: center; margin: 0; }
+    .sponsors { grid-template-columns: repeat(2, 1fr); }
+    .hero .btn-row .btn { flex: 1 1 auto; }
+  }
+</style>

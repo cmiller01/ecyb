@@ -1,0 +1,282 @@
+# Pages CMS configuration — https://pagescms.org/docs/configuration/
+# Editors sign in at https://app.pagescms.org with GitHub (or an email invite),
+# pick this repo, and edit content with forms. Each save is a commit; Cloudflare
+# Pages rebuilds the site automatically in about a minute.
+
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  # ---------------------------------------------------------------- Field status
+  - name: field-status
+    label: Field status
+    type: file
+    path: src/data/field-status.yml
+    description: Update on rain days. Set "Last updated" to now when you change anything.
+    fields:
+      - name: updated
+        label: Last updated
+        type: date
+        options: { time: true }
+        required: true
+      - name: message
+        label: Message (optional)
+        type: text
+      - name: parks
+        label: Parks
+        type: object
+        list: true
+        fields:
+          - { name: park, label: Park, type: string, required: true }
+          - name: status
+            label: Status
+            type: select
+            options: { values: [open, closed, check] }
+            required: true
+          - { name: note, label: Note (optional), type: string }
+
+  # ------------------------------------------------------------------------ News
+  - name: news
+    label: News
+    type: collection
+    path: src/content/news
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date, pinned]
+      primary: title
+      sort: [date, title]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true }
+      - name: summary
+        label: Summary
+        type: text
+        description: One or two sentences shown on the home page and news list.
+      - { name: pinned, label: Pin to top of home page, type: boolean, default: false }
+      - { name: draft, label: Draft (hide from site), type: boolean, default: false }
+      - { name: image, label: Image (optional), type: image }
+      - { name: body, label: Body, type: rich-text }
+
+  # ---------------------------------------------------------------- Site settings
+  - name: site
+    label: Site settings
+    type: file
+    path: src/data/site.yml
+    fields:
+      - { name: name, label: League name, type: string }
+      - { name: short_name, label: Short name, type: string }
+      - { name: tagline, label: Tagline (used for search results), type: text }
+      - { name: season_label, label: Season label, type: string, description: "e.g. Spring 2027" }
+      - name: season_year
+        label: Season year
+        type: number
+        description: League age = player's age on April 30 of this year.
+      - name: announcement
+        label: Announcement bar
+        type: object
+        description: Thin bar at the top of every page. Clear the text to hide it.
+        fields:
+          - { name: text, label: Text, type: string }
+          - { name: link, label: Link (e.g. /register), type: string }
+          - { name: link_label, label: Link label, type: string }
+      - name: links
+        label: Links
+        type: object
+        fields:
+          - { name: register, label: Registration (Sports Connect), type: string }
+          - { name: store, label: Team store, type: string }
+          - { name: donate, label: Donate (PayPal), type: string }
+          - { name: instagram, label: Instagram, type: string }
+          - { name: facebook, label: Facebook, type: string }
+          - { name: city_field_alerts, label: City field-closure alerts, type: string }
+          - { name: pony, label: PONY Baseball, type: string }
+          - { name: pca, label: Positive Coaching Alliance, type: string }
+      - name: contact
+        label: Contact
+        type: object
+        fields:
+          - { name: email, label: General email, type: string }
+          - { name: president_email, label: President email, type: string }
+          - { name: mailing_address, label: Mailing address, type: string }
+      - name: key_dates
+        label: Key dates
+        type: object
+        list: true
+        description: Shown on the home page (first five) and registration page, in this order.
+        fields:
+          - { name: when, label: When (e.g. "Jan 17" or "Early Mar"), type: string, required: true }
+          - { name: title, label: What, type: string, required: true }
+          - { name: detail, label: Detail (optional), type: string }
+
+  # ------------------------------------------------------------------- Divisions
+  - name: divisions
+    label: Divisions & fees
+    type: file
+    path: src/data/divisions.yml
+    fields:
+      - name: divisions
+        label: Divisions
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Name, type: string, required: true }
+          - { name: code, label: Code (e.g. 8U), type: string }
+          - { name: min_age, label: Youngest league age, type: number, required: true }
+          - { name: max_age, label: Oldest league age, type: number, required: true }
+          - { name: fee, label: Fee ($), type: number, required: true }
+          - { name: closes, label: Registration closes, type: string }
+          - { name: format, label: Format, type: string }
+          - { name: bases, label: Field size, type: string }
+          - { name: home_fields, label: Home fields, type: string }
+          - { name: evaluations, label: Holds evaluations, type: boolean }
+          - { name: volunteer_hours, label: Volunteer hours, type: number }
+          - { name: summary, label: Summary, type: text }
+          - { name: notes, label: Notes, type: string, list: true }
+
+  # ------------------------------------------------------------------------- FAQ
+  - name: faq
+    label: FAQ
+    type: file
+    path: src/data/faq.yml
+    fields:
+      - name: sections
+        label: Sections
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Section title, type: string, required: true }
+          - name: items
+            label: Questions
+            type: object
+            list: true
+            fields:
+              - { name: q, label: Question, type: string, required: true }
+              - { name: a, label: Answer (Markdown), type: text, required: true }
+
+  # -------------------------------------------------------------- Rules & forms
+  - name: documents
+    label: Rules, policies & forms
+    type: file
+    path: src/data/documents.yml
+    description: Upload PDFs under Media, then paste the path (e.g. /uploads/rules-2027.pdf).
+    fields:
+      - name: groups
+        label: Groups
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Group title, type: string, required: true }
+          - name: items
+            label: Documents
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Title, type: string, required: true }
+              - { name: url, label: URL or /uploads/ path, type: string, required: true }
+              - { name: note, label: Note (optional), type: string }
+
+  # --------------------------------------------------------------------- Fields
+  - name: fields
+    label: Parks
+    type: file
+    path: src/data/fields.yml
+    fields:
+      - name: parks
+        label: Parks
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Name, type: string, required: true }
+          - { name: address, label: Address, type: string, required: true }
+          - { name: diamonds, label: Diamonds, type: string, list: true }
+          - { name: used_by, label: Divisions, type: string, list: true }
+
+  # ---------------------------------------------------------------------- Board
+  - name: board
+    label: Board & volunteers
+    type: file
+    path: src/data/board.yml
+    fields:
+      - { name: term, label: Term (e.g. 2026–27), type: string }
+      - name: officers
+        label: Officers
+        type: object
+        list: true
+        fields:
+          - { name: role, label: Role, type: string }
+          - { name: name, label: Name, type: string }
+          - { name: email, label: Email, type: string }
+      - { name: at_large, label: Members at large, type: string, list: true }
+      - name: division_presidents
+        label: Division presidents
+        type: object
+        list: true
+        fields:
+          - { name: division, label: Division, type: string }
+          - { name: names, label: Name(s), type: string }
+      - name: volunteers
+        label: League volunteers
+        type: object
+        list: true
+        fields:
+          - { name: role, label: Role, type: string }
+          - { name: names, label: Name(s), type: string }
+      - { name: open_roles, label: Open roles (shown on Volunteer page), type: string, list: true }
+
+  # ------------------------------------------------------------------ Volunteer
+  - name: volunteer
+    label: Volunteer page
+    type: file
+    path: src/data/volunteer.yml
+    fields:
+      - { name: deposit, label: Deposit ($), type: number }
+      - { name: hours, label: Hours per family, type: number }
+      - { name: shetland_hours, label: Hours for Shetland-only families, type: number }
+      - { name: extra_player_hours, label: Extra hours per additional player, type: number }
+      - name: signups
+        label: Sign-up sheets
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: detail, label: Detail, type: string }
+          - { name: url, label: URL, type: string }
+      - name: categories
+        label: Job categories
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Category, type: string }
+          - { name: blurb, label: Blurb, type: string }
+          - name: jobs
+            label: Jobs
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Job, type: string }
+              - { name: detail, label: Detail, type: string }
+
+  # ------------------------------------------------------------------- Sponsors
+  - name: sponsors
+    label: Sponsors
+    type: file
+    path: src/data/sponsors.yml
+    fields:
+      - name: sponsors
+        label: Sponsors
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Name, type: string, required: true }
+          - { name: url, label: Website, type: string }
+          - { name: logo, label: Logo, type: image }
+      - name: tiers
+        label: Sponsorship tiers
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Tier, type: string }
+          - { name: amount, label: Amount, type: string }
+          - { name: perks, label: Perks, type: string, list: true }

@@ -1,0 +1,19 @@
+---
+interface Props { post: any }
+const { post } = Astro.props;
+const date = post.data.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+---
+<article class="news-card">
+  <time datetime={post.data.date.toISOString().slice(0, 10)}>{date}</time>
+  <h3><a href={`/news/${post.id}`}>{post.data.title}</a></h3>
+  {post.data.summary && <p>{post.data.summary}</p>}
+</article>
+<style>
+  .news-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1.25rem 1.4rem; position: relative; transition: border-color .15s, box-shadow .15s; }
+  .news-card:hover { border-color: var(--green-600); box-shadow: var(--shadow); }
+  .news-card time { font-size: 0.85rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+  .news-card h3 { margin: 0.35rem 0 0.4rem; font-size: 1.15rem; }
+  .news-card h3 a { color: var(--ink); text-decoration: none; }
+  .news-card h3 a::after { content: ''; position: absolute; inset: 0; }
+  .news-card p { margin: 0; color: var(--muted); font-size: 0.96rem; }
+</style>

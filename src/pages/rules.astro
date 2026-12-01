@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { documents, isExternal } from '../lib/data';
+
+const parent = [
+  'Let the coaches coach — no coaching your child or others during games and practices.',
+  'Respect umpires and their calls. Raise concerns with coaches at an agreed time, not at the field.',
+  'Remember the game is for the kids, and that effort matters more than winning.',
+  'Model good sportsmanship for your guests too: no booing, taunting, or profanity.',
+  'Respect the neighborhoods around our fields — keep noise down and take your trash.',
+];
+const player = [
+  'Work to get better and be an asset to your team.',
+  'Show up to practices and games; tell your coach early if you can’t make it.',
+  'Keep up with schoolwork — baseball doesn’t excuse it.',
+  'Take care of team equipment.',
+  'Accept that the coach decides playing time.',
+];
+---
+<Base title="Rules & policies" description="ECYB rulebooks, policies, codes of conduct and forms.">
+  <PageHead eyebrow="League info" title="Rules & policies" intro="ECYB plays by its own house rules for each division. Anything they don't cover falls back to PONY Baseball rules, then to MLB rules." />
+
+  <section class="section">
+    <div class="wrap">
+      <ol class="hierarchy" aria-label="Rule precedence">
+        <li><span class="hierarchy__n">1</span><strong>ECYB house rules</strong><span class="muted small">Division-specific; these win.</span></li>
+        <li><span class="hierarchy__n">2</span><strong>PONY Baseball rules</strong><span class="muted small">When ECYB rules are silent.</span></li>
+        <li><span class="hierarchy__n">3</span><strong>MLB rules</strong><span class="muted small">Everything else.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap docs">
+      {documents.groups.map((g: any) => (
+        <div class="docs__group" id={g.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}>
+          <h2 class="docs__h">{g.title}</h2>
+          <ul class="link-list">
+            {g.items.map((it: any) => (
+              <li>
+                <a href={it.url} rel={isExternal(it.url) ? 'noopener' : undefined}>
+                  <span>
+                    {it.title}
+                    {it.note && <span class="note">{it.note}</span>}
+                  </span>
+                  <span class="docs__type" aria-hidden="true">{/\.pdf$/i.test(it.url) ? 'PDF' : /\.docx?$/i.test(it.url) ? 'DOC' : '↗'}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section--tint" id="conduct">
+    <div class="wrap">
+      <h2>Code of conduct</h2>
+      <p class="muted" style="max-width:62ch">Every ECYB parent and player agrees to the code of conduct, built on six pillars of character: trustworthiness, respect, responsibility, fairness, caring and good citizenship. Violations can mean suspension or removal from the league.</p>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Parents &amp; guests</h3>
+          <ul>{parent.map((p) => <li>{p}</li>)}</ul>
+        </div>
+        <div class="card">
+          <h3>Players</h3>
+          <ul>{player.map((p) => <li>{p}</li>)}</ul>
+        </div>
+      </div>
+      <p class="small muted" style="margin-top:1rem">We have zero tolerance for abuse of umpires — many of whom are kids themselves.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hierarchy { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+  .hierarchy li { margin: 0; display: flex; flex-direction: column; padding: 1rem 1.2rem 1rem 3.6rem; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); position: relative; }
+  .hierarchy__n { position: absolute; left: 1rem; top: 1rem; width: 1.9rem; height: 1.9rem; border-radius: 50%; display: grid; place-items: center; background: var(--green-700); color: #fff; font-family: var(--font-display); font-weight: 700; }
+  .hierarchy li:first-child .hierarchy__n { background: var(--gold-500); color: var(--green-950); }
+  .docs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 2rem 3rem; }
+  .docs__h { font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .docs__type { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0.1rem 0.4rem; align-self: center; flex: none; }
+  .card h3 { font-size: 1.2rem; }
+  .card ul { margin: 0; }
+  @media (max-width: 720px) { .hierarchy { grid-template-columns: 1fr; } }
+</style>

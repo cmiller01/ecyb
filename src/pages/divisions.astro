@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { site, divisions } from '../lib/data';
+---
+<Base title="Divisions" description="ECYB's five PONY divisions, from Shetland tee-ball to Pony.">
+  <PageHead eyebrow="PONY Baseball" title="Divisions" intro="Players are grouped by league age — their age on April 30. Field size grows with the players, so kids are always on a diamond that fits them." />
+
+  <nav class="wrap jump" aria-label="Jump to division">
+    {divisions.map((d: any) => <a href={`#${d.name.toLowerCase()}`}>{d.name} <span>{d.min_age}–{d.max_age}</span></a>)}
+  </nav>
+
+  <section class="section">
+    <div class="wrap divlist">
+      {divisions.map((d: any) => (
+        <article class="div card" id={d.name.toLowerCase()}>
+          <header class="div__head">
+            <div>
+              <p class="div__ages">League age {d.min_age}–{d.max_age} · {d.code}</p>
+              <h2>{d.name}</h2>
+            </div>
+            <div class="div__price">
+              <span class="div__fee">${d.fee}</span>
+              <span class="small muted">closes {d.closes}</span>
+            </div>
+          </header>
+          <p class="div__summary">{d.summary}</p>
+          <dl class="div__facts">
+            <div><dt>Format</dt><dd>{d.format}</dd></div>
+            <div><dt>Field</dt><dd>{d.bases}</dd></div>
+            <div><dt>Home fields</dt><dd>{d.home_fields}</dd></div>
+            <div><dt>Evaluations</dt><dd>{d.evaluations ? 'Yes — January' : 'None'}</dd></div>
+            <div><dt>Volunteer hours</dt><dd>{d.volunteer_hours} per family</dd></div>
+          </dl>
+          {d.notes?.length > 0 && (
+            <ul class="div__notes">
+              {d.notes.map((n: string) => <li>{n}</li>)}
+            </ul>
+          )}
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow callout">
+      <p><strong>Playing up or down?</strong> Players stay with their age group by default. Requests to play up one year require attending both divisions' evaluations; the league decides. See the <a href="/faq">FAQ</a>, or email <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .jump { display: flex; gap: 0.5rem; flex-wrap: wrap; padding-top: 1.5rem; }
+  .jump a { padding: 0.45rem 0.9rem; border-radius: 999px; border: 1px solid var(--line); background: #fff; text-decoration: none; color: var(--ink); font-weight: 600; }
+  .jump a:hover { border-color: var(--green-600); color: var(--green-800); }
+  .jump span { color: var(--muted); font-weight: 500; font-size: 0.9em; margin-left: 0.2em; }
+  .divlist { display: grid; gap: 1.25rem; }
+  .div { scroll-margin-top: 96px; border-left: 5px solid var(--green-600); }
+  .div__head { display: flex; justify-content: space-between; align-items: start; gap: 1rem; flex-wrap: wrap; }
+  .div__head h2 { font-size: clamp(2rem, 4vw, 2.6rem); margin: 0; color: var(--green-800); }
+  .div__ages { margin: 0; font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .div__price { text-align: right; display: flex; flex-direction: column; }
+  .div__fee { font-family: var(--font-display); font-weight: 700; font-size: 2rem; line-height: 1; }
+  .div__summary { font-size: 1.08rem; max-width: 65ch; margin: 0.75rem 0 1.25rem; }
+  .div__facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.75rem 1.5rem; margin: 0 0 1rem; padding: 1rem 0 0; border-top: 1px solid var(--line); }
+  .div__facts dt { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; color: var(--muted); }
+  .div__facts dd { margin: 0.1rem 0 0; font-weight: 600; }
+  .div__notes { margin: 0; color: #2f3a33; font-size: 0.98rem; }
+  @media (max-width: 520px) {
+    .div__price { text-align: left; }
+  }
+</style>

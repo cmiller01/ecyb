@@ -1,0 +1,50 @@
+# Site-wide settings. Edit in Pages CMS under "Site settings".
+name: El Cerrito Youth Baseball
+short_name: ECYB
+tagline: Volunteer-run PONY baseball for kids 5–14 in El Cerrito and the surrounding East Bay.
+season_label: Spring 2027
+# League age = player age on April 30 of this year (PONY cutoff).
+season_year: 2027
+
+# Shown as a thin bar at the very top of every page. Leave text empty to hide it.
+announcement:
+  text: "Spring 2027 registration is open — Pinto through Pony closes Jan 17."
+  link: /register
+  link_label: Register
+
+links:
+  register: https://www.ecyb.org/Default.aspx?tabid=1653944
+  store: https://teamlocker.squadlocker.com/#/lockers/el-cerrito-youth-baseball-404371
+  donate: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=P5JP9CFPWN4Q2&source=url
+  instagram: https://www.instagram.com/elcerritoyouthbaseball
+  facebook: https://www.facebook.com/profile.php?id=1000697987
+  city_field_alerts: https://www.el-cerrito.org/list.aspx
+  pony: https://www.pony.org/
+  pca: https://positivecoach.org/
+
+contact:
+  email: info@ecyb.org
+  president_email: president@ecyb.org
+  mailing_address: "ECYB, PO Box 194, El Cerrito, CA 94530"
+
+# Key dates shown on the home page and registration page, in order.
+key_dates:
+  - when: Dec 12
+    title: Winter hitting clinics
+    detail: Free. Pinto/Mustang and Bronco/Pony sessions.
+  - when: Dec 19
+    title: Winter defensive clinics
+    detail: Free. Pinto/Mustang and Bronco/Pony sessions.
+  - when: Jan 17
+    title: Registration closes
+    detail: Pinto, Mustang, Bronco and Pony.
+  - when: Late Jan
+    title: Player evaluations
+    detail: Pinto, Mustang and Bronco. Low-key — used to balance teams.
+  - when: Feb 1
+    title: Shetland registration closes · practices begin
+  - when: Early Mar
+    title: Opening Day
+    detail: Parade, hot dogs, team photos.
+  - when: Jun 6
+    title: Last day of the season
