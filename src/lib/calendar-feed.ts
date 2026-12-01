@@ -80,6 +80,10 @@ function plainText(s = '') {
     .slice(0, 2000);
 }
 
+// "Early June" → "Early", "Late Jan" → "Late", "Spring" → "Spring".
+const MONTH_WORD = /\b(jan(uary)?|feb(ruary)?|mar(ch)?|apr(il)?|may|june?|july?|aug(ust)?|sep(t(ember)?)?|oct(ober)?|nov(ember)?|dec(ember)?)\b\.?/gi;
+const approxDay = (label: string) => label.replace(MONTH_WORD, '').replace(/\s+/g, ' ').trim() || label;
+
 const firstLine = (text: string) => text.split('\n').find(Boolean)?.replace(/^• /, '') ?? '';
 
 const firstPart = (loc = '') => loc.split(',')[0].trim();
@@ -142,20 +146,27 @@ function toLeagueEvent(o: Occurrence): LeagueEvent {
   const multiDay = !sameDay(o.startYmd, o.lastYmd);
   const time = o.allDay ? undefined : multiDay ? `Starts ${clock(o.start)}` : `${clock(o.start)}–${clock(o.end)}`;
   const location = o.location.trim().replace(/,\s*USA$/, '') || undefined;
-  const description = plainText(o.description) || undefined;
+  // A first description line like "When: Early June" replaces the shown date,
+  // for events whose exact day isn't set yet. The event's calendar day still
+  // decides where it sorts.
+  let text = plainText(o.description);
+  const approx = /^when\s*:\s*(.+)$/im.exec(text.split('\n').find(Boolean) ?? '')?.[1].trim().slice(0, 40);
+  if (approx) text = text.replace(/^\s*when\s*:.*(\n|$)/i, '').trim();
+  const description = text || undefined;
 
   const bits = [time, location && firstPart(location), description && firstLine(description)].filter(Boolean);
   const a = o.startYmd, b = o.lastYmd;
   return {
     id: `${slug(o.title) || 'event'}-${iso(a)}`,
-    when: dayRange(a, b),
+    when: approx ?? dayRange(a, b),
     title: o.title.trim() || 'League event',
     detail: bits.join(' · ') || undefined,
     month: `${MONTH_NAMES[a.m - 1]} ${a.y}`,
     mon: MONTHS[a.m - 1],
-    day: !multiDay ? `${a.d}` : a.m === b.m ? `${a.d}–${b.d}` : `${a.d}–${MONTHS[b.m - 1]} ${b.d}`,
-    weekday: multiDay ? `${weekday(a)}–${weekday(b)}` : weekday(a),
-    time,
+    approx: approx ? true : undefined,
+    day: approx ? approxDay(approx) : !multiDay ? `${a.d}` : a.m === b.m ? `${a.d}–${b.d}` : `${a.d}–${MONTHS[b.m - 1]} ${b.d}`,
+    weekday: approx ? 'TBA' : multiDay ? `${weekday(a)}–${weekday(b)}` : weekday(a),
+    time: approx ? undefined : time,
     location,
     mapUrl: location ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location)}` : undefined,
     description,

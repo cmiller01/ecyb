@@ -80,6 +80,7 @@ The [/calendar](https://ecyb.org/calendar) page, the "Coming up" list on the hom
 - To add, change or cancel an event, edit it in Google Calendar. The site picks it up within about five minutes, with no rebuild.
 - The calendar page shows each event in full: date, time, location with a directions link, and the whole description, with links clickable. The short lists show one line per event, and each title links to its full entry.
 - All-day events show as dates ("Jan 17", "Jan 23–24"). Repeating events work too.
+- **Approximate dates:** if the exact day isn't set yet, put the event on its likely day so it sorts in the right place, and make the first line of its description `When: Early June`. The site shows "Early June" instead of the date and notes that the exact date will be announced. Move the event to the real day once it's known. The event drops off the site after the day it's placed on, so don't pick a day earlier than it could happen.
 - The calendar must be public: in Google Calendar, open its **Settings → Access permissions** and check **Make available to public**.
 - Families can subscribe from the links under the list, so changes reach their phones.
 

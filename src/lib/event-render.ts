@@ -9,7 +9,8 @@ export interface LeagueEvent {
   detail?: string; // time, place and first line of the description, on one line
   month: string; // "December 2026"
   mon: string; // "Dec"
-  day: string; // "12" or "23–24" or "31–Feb 2"
+  day: string; // "12" or "23–24" or "31–Feb 2", or "Early" for an approximate date
+  approx?: boolean; // date set by a "When:" line in the description
   weekday: string; // "Sat" or "Sat–Sun"
   time?: string; // "10am–12pm"
   location?: string;
@@ -67,8 +68,9 @@ export function renderFull(events: LeagueEvent[]) {
     }
     html +=
       `<li class="cal-ev" id="${esc(e.id)}">` +
-      `<div class="cal-ev__date"><span class="cal-ev__mon">${esc(e.mon)}</span><span class="cal-ev__day">${esc(e.day)}</span><span class="cal-ev__wk">${esc(e.weekday)}</span></div>` +
+      `<div class="cal-ev__date"><span class="cal-ev__mon">${esc(e.mon)}</span><span class="cal-ev__day${e.approx ? ' cal-ev__day--approx' : ''}">${esc(e.day)}</span><span class="cal-ev__wk">${esc(e.weekday)}</span></div>` +
       `<div class="cal-ev__body"><h3>${esc(e.title)}</h3>` +
+      (e.approx ? `<p class="cal-ev__approx">${esc(e.when)} · exact date to be announced</p>` : '') +
       (e.time || e.location
         ? `<p class="cal-ev__meta">` +
           (e.time ? `<span>${esc(e.time)}</span>` : '') +

@@ -54,6 +54,8 @@ const events = await getEvents();
   .cal :global(.cal-ev__date) { display: flex; flex-direction: column; align-items: center; text-align: center; background: var(--green-800); color: #fff; padding: 0.4rem 0.25rem 0.5rem; font-family: var(--font-display); text-transform: uppercase; line-height: 1.05; align-self: start; }
   .cal :global(.cal-ev__mon) { font-size: 0.95rem; font-weight: 600; letter-spacing: 0.08em; color: var(--gold-500); }
   .cal :global(.cal-ev__day) { font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .cal :global(.cal-ev__day--approx) { font-size: 1.1rem; padding: 0.2rem 0; }
+  .cal :global(.cal-ev__approx) { margin: 0 0 0.5rem; color: var(--muted); font-size: 0.95rem; }
   .cal :global(.cal-ev__wk) { font-size: 0.85rem; font-weight: 600; opacity: 0.85; }
   .cal :global(.cal-ev__body h3) { font-size: 1.2rem; margin: 0 0 0.25rem; }
   .cal :global(.cal-ev__meta) { display: flex; flex-direction: column; gap: 0.1rem; margin: 0 0 0.5rem; color: var(--muted); font-size: 0.95rem; }
