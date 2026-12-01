@@ -15,6 +15,6 @@ Registration for the Spring 2027 season is open for all five divisions.
 | Bronco | 11–12 | $300 | Jan 17 |
 | Pony | 13–14 | $300 | Jan 17 |
 
-Every family also pays a refundable $100 parent participation deposit. When you register, please pick at least one volunteer job you're willing to take on — we're entirely parent-run.
+Every family also pays a refundable $100 parent participation deposit. When you register, please pick at least one volunteer job you're willing to take on. The league is entirely parent-run.
 
 Not sure which division? Use the [division finder](/register#age). Questions about registration go to [info@ecyb.org](mailto:info@ecyb.org).

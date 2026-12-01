@@ -5,7 +5,7 @@ extra_player_hours: 3
 
 categories:
   - name: Full credit
-    blurb: Covers your entire requirement — no hours to track.
+    blurb: Covers your entire requirement, with no hours to track.
     jobs:
       - title: Board member
         detail: Monthly meetings plus a league function or project.
@@ -25,8 +25,8 @@ categories:
         detail: Works with the City and leads field work parties.
       - title: Umpire scheduler or head umpire
         detail: Run the youth umpire program.
-      - title: Webmaster, social media, opening day, spirit wear, PCA coordinator
-        detail: League-level roles — ask us what's open.
+      - title: Webmaster, social media, Opening Day, spirit wear, PCA coordinator
+        detail: League-level roles. Ask us what's open.
   - name: Seven-hour jobs
     blurb: Covers most of the requirement; add three team hours.
     jobs:
@@ -36,7 +36,7 @@ categories:
       - title: Field chalk delivery
         detail: Keep field containers stocked with chalk.
       - title: Sponsor liaison
-      - title: Photo day or Giants/A's game coordinator
+      - title: Photo Day or Giants game coordinator
       - title: Golf tournament coordinator
   - name: Team jobs
     blurb: Every team needs these.
