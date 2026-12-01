@@ -1,0 +1,88 @@
+# One entry per division. "min_age"/"max_age" are league ages
+# (a player's age on April 30 of the season year, per PONY).
+divisions:
+  - name: Shetland
+    code: 6U
+    min_age: 5
+    max_age: 6
+    fee: 175
+    closes: Feb 1, 2027
+    format: Tee-ball and coach pitch
+    bases: 50 ft base paths
+    home_fields: Tassajara Park
+    evaluations: false
+    volunteer_hours: 5
+    summary: >-
+      A first season of baseball. Short Saturday games (one hour or three
+      innings), everyone bats every inning, no score kept. Players keep their
+      jersey and hat.
+    notes:
+      - Four-year-olds may petition to join; six-year-olds can choose Shetland or Pinto.
+      - Buddy requests are honored where possible.
+  - name: Pinto
+    code: 8U
+    min_age: 7
+    max_age: 8
+    fee: 300
+    closes: Jan 17, 2027
+    format: Coach pitch, then kid pitch
+    bases: 60 ft base paths
+    home_fields: Cerrito Vista Park, Tassajara Park
+    evaluations: true
+    volunteer_hours: 10
+    summary: >-
+      Split into two levels. Pinto Junior is coach pitch only, with real
+      outs and runs. Pinto Senior adds kid pitch midway through the season.
+    notes:
+      - League-age 6s may register here instead of Shetland.
+      - Mark interest in Pinto Junior on the registration form.
+  - name: Mustang
+    code: 10U
+    min_age: 9
+    max_age: 10
+    fee: 300
+    closes: Jan 17, 2027
+    format: Kid pitch
+    bases: 60 ft base paths · 46 ft mound
+    home_fields: Central Park, Harding Park
+    evaluations: true
+    volunteer_hours: 10
+    summary: >-
+      Full kid-pitch baseball. Weekend games, two practices a week once the
+      season starts, playoffs in June.
+    notes: []
+  - name: Bronco
+    code: 12U
+    min_age: 11
+    max_age: 12
+    fee: 300
+    closes: Jan 17, 2027
+    format: Kid pitch
+    bases: 70 ft base paths · 50 ft mound
+    home_fields: Castro Park, Canyon Trail Park
+    evaluations: true
+    volunteer_hours: 10
+    summary: >-
+      A bigger field and a faster game. Some weekday evening games in
+      addition to weekends.
+    notes:
+      - Players league-age 12 and up can also join the youth umpire program.
+  - name: Pony
+    code: 14U
+    min_age: 13
+    max_age: 14
+    fee: 300
+    closes: Jan 17, 2027
+    format: Full-size kid pitch
+    bases: 90 ft base paths · 54 ft mound
+    home_fields: Cerrito Vista Park (Pony diamond)
+    evaluations: false
+    volunteer_hours: 10
+    summary: >-
+      Two or three balanced teams, about six league games from mid-March to
+      Memorial Day weekend, plus optional tournament teams for players getting
+      ready for high school ball.
+    notes:
+      - No evaluations or draft — rosters are assigned to keep teams even.
+      - Possible interlock games with Rodeo and other nearby leagues.
+      - Players who age into Pony in 6th grade can play three years.

@@ -1,0 +1,67 @@
+deposit: 100
+hours: 10
+shetland_hours: 5
+extra_player_hours: 3
+
+signups:
+  - title: Team jobs
+    detail: Business manager, scorekeeper, field prep, party, photos and more. Hours only count if you sign up here.
+    url: https://www.signupgenius.com/go/10C0D45ACAB2AAAFD0-team
+  - title: Opening Day
+    detail: Parade, hot dog barbecue, setup and cleanup shifts.
+    url: https://www.signupgenius.com/go/10c0d45acab2aaafd0-opening1
+
+categories:
+  - name: Full credit
+    blurb: Covers your entire requirement — no hours to track.
+    jobs:
+      - title: Board member
+        detail: Monthly meetings plus a league function or project.
+      - title: Division president
+        detail: Runs evaluations, the draft, and scheduling for a division.
+      - title: Team manager
+        detail: Runs practices and games. Appointed by the board.
+      - title: Team coach
+        detail: One lead and one assistant per team (Shetland teams get four).
+      - title: Team business manager
+        detail: Handles team logistics and tracks family hours.
+      - title: Team scorekeeper
+        detail: Two per team. Training provided.
+      - title: Equipment, uniform or first-aid coordinator
+        detail: Distribute, collect and restock league gear.
+      - title: Field maintenance manager
+        detail: Works with the City and leads field work parties.
+      - title: Umpire scheduler or head umpire
+        detail: Run the youth umpire program.
+      - title: Webmaster, social media, opening day, spirit wear, PCA coordinator
+        detail: League-level roles — ask us what's open.
+  - name: Seven-hour jobs
+    blurb: Covers most of the requirement; add three team hours.
+    jobs:
+      - title: Team PCA representative
+        detail: Keeps the game positive; attends most games.
+      - title: Registrar assistant
+      - title: Field chalk delivery
+        detail: Keep field containers stocked with chalk.
+      - title: Sponsor liaison
+      - title: Photo day or Giants/A's game coordinator
+      - title: Golf tournament coordinator
+  - name: Team jobs
+    blurb: Every team needs these.
+    jobs:
+      - title: Game field prep
+        detail: 1 hour per game. Home team preps, visitors put away.
+      - title: Practice field teardown
+        detail: 0.5 hour per practice.
+      - title: Trophy, photo, party or uniform coordinator
+        detail: 2 hours each.
+      - title: Sponsor banner coordinator
+        detail: 2 hours. Bring the banner to every game.
+  - name: Hourly
+    blurb: Round out your hours with any of these.
+    jobs:
+      - title: Field crew work days
+      - title: Opening Day volunteer
+      - title: Player evaluation volunteer
+      - title: Hit-a-thon volunteer
+      - title: Spirit wear sales

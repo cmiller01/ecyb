@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import KeyDates from '../components/KeyDates.astro';
+import DivisionFinder from '../components/DivisionFinder.astro';
+import { site, divisions, volunteer } from '../lib/data';
+---
+<Base title="Register" description={`Register for ECYB ${site.season_label}: fees, deadlines, league age, waitlist and financial aid.`}>
+  <PageHead eyebrow={site.season_label} title="Registration" intro="Registration is online. If your player is new to ECYB, have a birth certificate or passport handy to verify their age.">
+    <div class="btn-row" style="margin-top:1.5rem">
+      <a class="btn btn--gold" href={site.links.register} rel="noopener">Go to registration <span class="ext" aria-hidden="true"></span></a>
+    </div>
+  </PageHead>
+
+  <section class="section">
+    <div class="wrap reg-grid">
+      <div>
+        <h2>Fees &amp; deadlines</h2>
+        <div class="table-scroll">
+          <table class="fees">
+            <thead>
+              <tr><th>Division</th><th>League age</th><th>Fee</th><th>Closes</th></tr>
+            </thead>
+            <tbody>
+              {divisions.map((d: any) => (
+                <tr>
+                  <td><a href={`/divisions#${d.name.toLowerCase()}`}><strong>{d.name}</strong></a></td>
+                  <td>{d.min_age}–{d.max_age}</td>
+                  <td>${d.fee}</td>
+                  <td>{d.closes}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="muted small">Plus a <strong>${volunteer.deposit} parent participation deposit</strong> per family, refunded when you finish your volunteer hours. Early-bird pricing ($25 off) ends November 30.</p>
+
+        <h2 class="mt">How it works</h2>
+        <ol class="steps">
+          <li><strong>Register online.</strong> Pick at least one volunteer job you're willing to do, and check the coach box if you'd like to help on the field.</li>
+          <li><strong>Evaluations (Pinto, Mustang, Bronco).</strong> New players and players moving up a division attend a short, low-key evaluation in late January. Everyone makes a team.</li>
+          <li><strong>Team assignment.</strong> Managers draft balanced teams. Shetland teams are formed by neighborhood and buddy requests; Pony rosters are assigned by the league.</li>
+          <li><strong>Your manager calls.</strong> Expect to hear from your manager in early February about practices and uniforms.</li>
+        </ol>
+      </div>
+      <div class="side">
+        <DivisionFinder />
+        <div class="card" id="dates">
+          <h3>Season calendar</h3>
+          <KeyDates />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="wrap grid grid-3">
+      <div>
+        <h3>Waitlist</h3>
+        <p>If a division fills, you'll be added to a first-come, first-served waitlist and emailed if a spot opens. Sometimes the waitlist is on because we're a few players short of forming another team — please register anyway.</p>
+      </div>
+      <div>
+        <h3>Financial aid</h3>
+        <p>Families can request reduced fees, typically 50% off. Pay the deposit and half the fee when you register, then email the <a href={`mailto:${site.contact.president_email}?subject=Financial%20aid%20request`}>league president</a>. You'll hear back before the draft.</p>
+      </div>
+      <div>
+        <h3>Refunds</h3>
+        <p>Full refund minus a $25 cancellation fee if you withdraw before the draft. No refunds after a player is drafted. Players we can't place get a full refund.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <h2>League age chart</h2>
+      <p class="muted">Find your player's birth month and year. League age follows PONY's April 30 cutoff.</p>
+      <a href="/uploads/2027-league-age-chart.png"><img src="/uploads/2027-league-age-chart.png" alt="2027 ECYB league age chart by birth month and year" width="1194" height="751" loading="lazy" class="chart" /></a>
+      <p class="small muted" style="margin-top:1rem">Questions? Email <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .reg-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(24px, 5vw, 56px); align-items: start; }
+  .side { display: grid; gap: 1rem; position: sticky; top: 88px; }
+  .side h3 { font-size: 1.3rem; }
+  .mt { margin-top: 2.5rem; }
+  .fees { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-bottom: 0.75rem; }
+  .fees th, .fees td { padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .fees th { background: var(--green-50); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+  .fees tr:last-child td { border-bottom: 0; }
+  .fees a { text-decoration: none; color: var(--green-800); }
+  .steps { counter-reset: s; list-style: none; padding: 0; }
+  .steps li { counter-increment: s; position: relative; padding-left: 3rem; margin: 0 0 1.1rem; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: -0.1rem; width: 2rem; height: 2rem; border-radius: 50%; background: var(--gold-500); color: var(--green-950); font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; display: grid; place-items: center; }
+  .chart { border-radius: var(--radius); }
+  @media (max-width: 900px) {
+    .reg-grid { grid-template-columns: 1fr; }
+    .side { position: static; }
+  }
+</style>

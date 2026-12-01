@@ -1,0 +1,111 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { site, volunteer, board } from '../lib/data';
+const v = volunteer;
+---
+<Base title="Volunteer" description="How ECYB's parent volunteer requirement works, jobs that count, and sign-up sheets.">
+  <PageHead eyebrow="Volunteer" title="It takes every family" intro="ECYB has no paid staff. Each family helps a little, and the league runs." />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="rule-cards grid grid-3">
+        <div class="card stat">
+          <span class="stat__n">${v.deposit}</span>
+          <span>refundable deposit per family, collected at registration</span>
+        </div>
+        <div class="card stat">
+          <span class="stat__n">{v.hours} hrs</span>
+          <span>per family per season ({v.shetland_hours} for Shetland-only families, +{v.extra_player_hours} per extra player)</span>
+        </div>
+        <div class="card stat">
+          <span class="stat__n">Refund</span>
+          <span>when your hours are done and league uniforms are returned</span>
+        </div>
+      </div>
+      <p class="muted small" style="margin-top:1rem; max-width:70ch">Don't wait — there are more jobs early in the season. Hours only count for listed roles; informally helping another volunteer doesn't. Prefer not to? You can opt out of league hours for an extra ${v.deposit}, but please still help your team.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Sign up</h2>
+      <div class="grid grid-2">
+        {v.signups.map((s: any) => (
+          <a class="signup card" href={s.url} rel="noopener">
+            <span class="signup__t">{s.title} <span class="ext" aria-hidden="true"></span></span>
+            <span class="muted">{s.detail}</span>
+          </a>
+        ))}
+      </div>
+      <p class="small muted" style="margin-top:0.75rem">No SignUpGenius account needed. You can take more than one slot.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Jobs that count</h2>
+      <div class="cats">
+        {v.categories.map((c: any) => (
+          <div class="cat">
+            <h3>{c.name}</h3>
+            <p class="muted small">{c.blurb}</p>
+            <ul>
+              {c.jobs.map((j: any) => (
+                <li><strong>{j.title}</strong>{j.detail && <span> — {j.detail}</span>}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {board.open_roles?.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <div class="open card">
+          <div>
+            <h2>Open league roles</h2>
+            <p class="muted">These count for your full requirement. Interested? Email us.</p>
+            <p class="open__roles">{board.open_roles.map((r: string) => <span class="tag tag--gold">{r}</span>)}</p>
+          </div>
+          <a class="btn btn--green" href={`mailto:${site.contact.email}?subject=Volunteering`}>Email {site.contact.email}</a>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section section--tint" id="umpires">
+    <div class="wrap umps">
+      <div>
+        <p class="eyebrow">Youth umpire program</p>
+        <h2>A first job, on the field</h2>
+        <p>Players league-age 12 and older can join our umpire program — including kids who don't play in ECYB. Umpires are paid, train weekly starting in January, and learn to run a game with confidence.</p>
+        <a class="btn btn--green" href={`mailto:${site.contact.email}?subject=Youth%20umpire%20program`}>Ask about umpiring</a>
+      </div>
+      <ul class="link-list">
+        <li><a href="/rules#youth-umpires">Umpire forms and guides <span class="arrow" aria-hidden="true"></span></a></li>
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .stat { display: flex; flex-direction: column; gap: 0.3rem; }
+  .stat__n { font-family: var(--font-display); font-weight: 700; font-size: 2.6rem; color: var(--green-800); line-height: 1; }
+  .signup { display: flex; flex-direction: column; gap: 0.35rem; text-decoration: none; color: var(--ink); border-top: 4px solid var(--gold-500); transition: box-shadow .15s, transform .15s; }
+  .signup:hover { box-shadow: var(--shadow); transform: translateY(-2px); color: var(--ink); }
+  .signup__t { font-weight: 700; font-size: 1.2rem; color: var(--green-800); }
+  .cats { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 3rem; }
+  @media (max-width: 760px) { .cats { grid-template-columns: 1fr; } }
+  .cat h3 { font-size: 1.25rem; margin-bottom: 0.15rem; }
+  .cat ul { padding-left: 1.1em; font-size: 0.98rem; }
+  .cat li span { color: var(--muted); }
+  .open { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+  .open h2 { font-size: 1.8rem; margin-bottom: 0.2rem; }
+  .open__roles { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; }
+  .umps { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem; align-items: center; }
+  .umps p:not(.eyebrow) { max-width: 55ch; }
+  @media (max-width: 800px) { .umps { grid-template-columns: 1fr; } }
+</style>

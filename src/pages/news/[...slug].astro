@@ -1,0 +1,33 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('news', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const date = post.data.date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+---
+<Base title={post.data.title} description={post.data.summary}>
+  <article class="section">
+    <div class="wrap narrow">
+      <a class="back" href="/news">← All news</a>
+      <time datetime={post.data.date.toISOString().slice(0, 10)}>{date}</time>
+      <h1>{post.data.title}</h1>
+      {post.data.summary && <p class="lead">{post.data.summary}</p>}
+      <div class="prose body">
+        <Content />
+      </div>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .back { display: inline-block; margin-bottom: 1.5rem; font-weight: 600; text-decoration: none; }
+  time { display: block; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.88rem; margin-bottom: 0.4rem; }
+  h1 { color: var(--green-800); }
+  .lead { max-width: none; margin-bottom: 2rem; }
+  .body { border-top: 1px solid var(--line); padding-top: 1.75rem; }
+</style>

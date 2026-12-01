@@ -1,0 +1,25 @@
+parks:
+  - name: Cerrito Vista Park
+    address: 7007 Moeser Lane, El Cerrito, CA 94530
+    diamonds: [Pinto LF, Pinto CF, Pinto RF, Pony]
+    used_by: [Pinto, Pony]
+  - name: Tassajara Park
+    address: 2575 Tassajara Ave, El Cerrito, CA 94530
+    diamonds: [Shetland / Pinto]
+    used_by: [Shetland, Pinto]
+  - name: Harding Park
+    address: 7115 C Street, El Cerrito, CA 94530
+    diamonds: [Mustang]
+    used_by: [Mustang]
+  - name: Central Park
+    address: 5701 Central Avenue, El Cerrito, CA 94530
+    diamonds: [Mustang]
+    used_by: [Mustang]
+  - name: Castro Park
+    address: 1420 Norvell Street, El Cerrito, CA 94530
+    diamonds: [Bronco]
+    used_by: [Bronco]
+  - name: Canyon Trail Park
+    address: 6757 Gatto Avenue, El Cerrito, CA 94530
+    diamonds: [Bronco, Bronco right field]
+    used_by: [Bronco]

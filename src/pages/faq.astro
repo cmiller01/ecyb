@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { faq, site } from '../lib/data';
+import { md } from '../lib/markdown';
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+---
+<Base title="FAQ" description="Answers to common questions about ECYB registration, teams, the season and volunteering.">
+  <PageHead eyebrow="Help" title="Frequently asked questions" intro="Can't find what you need? Email us. We're all volunteers, so give us a day or two." />
+
+  <section class="section">
+    <div class="wrap faq-grid">
+      <nav class="toc" aria-label="FAQ sections">
+        <ul>
+          {faq.sections.map((s: any) => <li><a href={`#${slug(s.title)}`}>{s.title}</a></li>)}
+        </ul>
+        <a class="btn btn--green btn--sm" href={`mailto:${site.contact.email}`}>Email {site.contact.email}</a>
+      </nav>
+      <div>
+        {faq.sections.map((s: any) => (
+          <section class="faq-sec" id={slug(s.title)}>
+            <h2>{s.title}</h2>
+            {s.items.map((it: any) => (
+              <details class="qa">
+                <summary>{it.q}</summary>
+                <div class="answer prose" set:html={md(it.a)} />
+              </details>
+            ))}
+          </section>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .faq-grid { display: grid; grid-template-columns: 220px 1fr; gap: clamp(24px, 5vw, 64px); align-items: start; }
+  .toc { position: sticky; top: 96px; }
+  .toc ul { list-style: none; padding: 0; margin: 0 0 1.25rem; }
+  .toc li { margin: 0; }
+  .toc a:not(.btn) { display: block; padding: 0.4rem 0; text-decoration: none; color: var(--muted); font-weight: 600; }
+  .toc a:not(.btn):hover { color: var(--green-700); }
+  .faq-sec { scroll-margin-top: 96px; }
+  .faq-sec + .faq-sec { margin-top: 2.75rem; }
+  .faq-sec h2 { font-size: 1.75rem; margin-bottom: 0.5rem; }
+  @media (max-width: 820px) {
+    .faq-grid { grid-template-columns: 1fr; }
+    .toc { position: static; }
+    .toc ul { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .toc a:not(.btn) { padding: 0.35rem 0.8rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 0.92rem; }
+  }
+</style>

@@ -1,0 +1,58 @@
+---
+import { divisions, site } from '../lib/data';
+const year = site.season_year;
+const divs = divisions.map((d: any) => ({ name: d.name, min: d.min_age, max: d.max_age, fee: d.fee, closes: d.closes }));
+---
+<div class="finder card" id="age">
+  <h3>Which division is my player in?</h3>
+  <p class="muted small">League age is your player's age on <strong>April 30, {year}</strong>. Enter their birthday:</p>
+  <form class="finder__form" onsubmit="return false">
+    <label class="sr-only" for="dob">Birth date</label>
+    <input id="dob" type="date" min={`${year - 16}-01-01`} max={`${year - 3}-12-31`} />
+  </form>
+  <div class="finder__result" aria-live="polite" hidden></div>
+</div>
+
+<script define:vars={{ divs, year }}>
+  const input = document.getElementById('dob');
+  const out = document.querySelector('.finder__result');
+  const ageOn = (dob, ref) => {
+    let a = ref.getFullYear() - dob.getFullYear();
+    if (ref.getMonth() < dob.getMonth() || (ref.getMonth() === dob.getMonth() && ref.getDate() < dob.getDate())) a--;
+    return a;
+  };
+  const card = (d, extra) =>
+    '<div class="finder__div"><span class="finder__name">' + d.name + '</span><span class="finder__meta">$' + d.fee +
+    ' · registration closes ' + d.closes + '</span>' + (extra || '') + '</div>';
+  const by = (n) => divs.find((d) => n >= d.min && n <= d.max);
+  const update = () => {
+    if (!input.value) { out.hidden = true; return; }
+    const [y, m, dd] = input.value.split('-').map(Number);
+    if (!y || y < 1990) return;
+    const age = ageOn(new Date(y, m - 1, dd), new Date(year, 3, 30));
+    let html = '<p class="finder__age">League age <strong>' + age + '</strong></p>';
+    if (age < 4) html += '<p>Too young for ' + year + ' — we would love to see them next year!</p>';
+    else if (age === 4 && new Date(y, m - 1, dd) > new Date(year - 5, 7, 31)) html += '<p>Born after August 31, ' + (year - 5) + '? Email <a href="mailto:info@ecyb.org">info@ecyb.org</a> and we’ll talk through options.</p>';
+    else if (age === 4) html += card(by(5), '<span class="finder__note">Four-year-olds can join Shetland by petition. Email info@ecyb.org.</span>');
+    else if (age === 6) html += card(by(6)) + '<p class="finder__or">or</p>' + card(by(7), '<span class="finder__note">Six-year-olds may choose Pinto; the Junior level is coach pitch.</span>');
+    else if (by(age)) html += card(by(age));
+    else html += '<p>League age ' + age + ' is past our oldest division (Pony, 13–14). Ask us about the youth umpire program!</p>';
+    out.innerHTML = html;
+    out.hidden = false;
+  };
+  input.addEventListener('input', update);
+  input.addEventListener('change', update);
+</script>
+
+<style>
+  .finder h3 { font-size: 1.3rem; margin-bottom: 0.25rem; }
+  .finder__form input { font: inherit; padding: 0.65rem 0.8rem; border: 1px solid #c9cdc4; border-radius: 8px; width: 100%; max-width: 260px; background: #fff; color: var(--ink); }
+  .finder__form input:focus { outline: 3px solid var(--gold-500); border-color: var(--green-700); }
+  .finder__result { margin-top: 1rem; }
+  .finder :global(.finder__age) { margin: 0 0 0.5rem; color: var(--muted); }
+  .finder :global(.finder__div) { display: flex; flex-direction: column; background: var(--green-50); border: 1px solid var(--green-100); border-radius: var(--radius); padding: 0.85rem 1rem; }
+  .finder :global(.finder__name) { font-family: var(--font-display); font-weight: 700; font-size: 1.6rem; color: var(--green-800); line-height: 1.1; }
+  .finder :global(.finder__meta) { font-size: 0.93rem; color: var(--muted); }
+  .finder :global(.finder__note) { font-size: 0.9rem; margin-top: 0.35rem; }
+  .finder :global(.finder__or) { text-align: center; margin: 0.4rem 0; color: var(--muted); font-size: 0.9rem; }
+</style>

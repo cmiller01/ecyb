@@ -1,0 +1,48 @@
+sponsors:
+  - name: Svendsen's Bay Marine
+    url: http://sbm.baymaritime.com/
+    logo: /uploads/sponsors/baymaritime.png
+  - name: Pastime Ace Hardware
+    url: https://www.acehardware.com/store-details/00903
+    logo: /uploads/sponsors/ace.png
+  - name: Little Hill Real Estate
+    url: https://www.littlehillrealestate.com/
+    logo: /uploads/sponsors/littlehill.png
+  - name: Olivero Plumbing Co.
+    url: https://www.oliveroplumbinginc.com/
+    logo: /uploads/sponsors/olivero.png
+  - name: East Bay Sanitary Co.
+    url: http://www.ebsan.com/main.html
+    logo: /uploads/sponsors/ebsan.png
+  - name: Abbey Pet Hospital
+    url: https://abbeypethospital.com/
+    logo: /uploads/sponsors/abbey.png
+  - name: Fidelity Insurance Service
+    url: https://fidelityinsuranceservice.com/
+    logo: /uploads/sponsors/fidelity.png
+  - name: Well Grounded
+    url: http://www.well-grounded.com/
+    logo: /uploads/sponsors/wellgrounded.png
+
+tiers:
+  - name: Double
+    amount: $250
+    perks:
+      - Thank-you on ECYB social media
+      - Your logo and link on this website for the season
+  - name: Triple
+    amount: $750–1,000
+    perks:
+      - Everything in Double
+      - Banner at one of our fields for the season
+  - name: Home Run
+    amount: $2,500
+    perks:
+      - Everything in Triple
+  - name: Grand Slam
+    amount: $5,000+
+    perks:
+      - Everything in Home Run
+      - Throw out the first pitch at a division championship
+      - Check presentation photo
+      - ECYB “Grand Slam” sweatshirt

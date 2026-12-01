@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { site, sponsors } from '../lib/data';
+---
+<Base title="Support ECYB" description="Donate, sponsor a season, or shop ECYB gear.">
+  <PageHead eyebrow="Support" title="Help keep baseball affordable" intro="ECYB receives no public funding. Donations and sponsorships pay for financial aid, equipment, field improvements and coach training — and keep registration fees low." />
+
+  <section class="section">
+    <div class="wrap ways grid grid-3">
+      <div class="card way">
+        <h2 class="h3">Donate</h2>
+        <p class="muted">Any amount helps. You can designate your gift — for example, to financial aid. Donations are tax-deductible to the extent permitted by law.</p>
+        <a class="btn btn--gold" href={site.links.donate} rel="noopener">Donate with PayPal <span class="ext" aria-hidden="true"></span></a>
+      </div>
+      <div class="card way">
+        <h2 class="h3">Sponsor</h2>
+        <p class="muted">Local businesses get a thank-you on social media, a logo on this site, and field banners at higher tiers.</p>
+        <a class="btn btn--green" href="#tiers">See sponsor tiers</a>
+      </div>
+      <div class="card way">
+        <h2 class="h3">Shop</h2>
+        <p class="muted">Hats, hoodies and spirit wear in ECYB green and gold.</p>
+        <a class="btn btn--green" href={site.links.store} rel="noopener">Team store <span class="ext" aria-hidden="true"></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tiers">
+    <div class="wrap">
+      <h2>Sponsorship tiers</h2>
+      <div class="tiers grid grid-4">
+        {sponsors.tiers.map((t: any, i: number) => (
+          <div class:list={['card tier', { 'tier--top': i === sponsors.tiers.length - 1 }]}>
+            <span class="tier__name">{t.name}</span>
+            <span class="tier__amt">{t.amount}</span>
+            <ul>{t.perks.map((p: string) => <li>{p}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+      <p class="muted" style="margin-top:1rem">Interested? Email <a href={`mailto:${site.contact.email}?subject=Sponsorship`}>{site.contact.email}</a>.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Thank you to our sponsors</h2>
+      <ul class="sponsors">
+        {sponsors.sponsors.map((s: any) => (
+          <li>
+            <a href={s.url} rel="noopener">
+              <img src={s.logo} alt="" loading="lazy" />
+              <span>{s.name}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .h3 { font-family: var(--font-display); font-size: 1.8rem; margin-bottom: 0.3rem; }
+  .way { display: flex; flex-direction: column; align-items: flex-start; }
+  .way p { flex: 1; }
+  .tier { display: flex; flex-direction: column; }
+  .tier__name { font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.85rem; color: var(--muted); }
+  .tier__amt { font-family: var(--font-display); font-weight: 700; font-size: 2.1rem; color: var(--green-800); line-height: 1.1; margin-bottom: 0.75rem; }
+  .tier ul { margin: 0; padding-left: 1.1em; font-size: 0.95rem; }
+  .tier--top { border: 2px solid var(--gold-500); background: var(--gold-100); }
+  .sponsors { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0.75rem; }
+  .sponsors li { margin: 0; }
+  .sponsors a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6rem; padding: 1rem; height: 100%; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--ink); font-weight: 600; font-size: 0.92rem; text-align: center; }
+  .sponsors a:hover { border-color: var(--green-600); }
+  .sponsors img { max-height: 72px; width: auto; }
+</style>

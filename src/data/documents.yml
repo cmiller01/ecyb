@@ -1,0 +1,44 @@
+# Rulebooks, policies and forms. Upload a PDF in Pages CMS (Media) and paste
+# its path (e.g. /uploads/rules-2027.pdf) or link to an external URL.
+groups:
+  - title: Rulebooks
+    items:
+      - title: 2026 Game Rules and Procedures
+        url: /uploads/docs/2026-game-rules-and-procedures.pdf
+        note: Rules of play for each division and conduct rules. Updated Feb 19, 2026.
+      - title: Organization and Administrative Rules
+        url: /uploads/docs/2023-organization-and-administrative-rules.pdf
+        note: Incorporation, divisions, the draft, all-star rules. 2023 edition.
+      - title: Official PONY Baseball rulebook
+        url: https://ponybbsb.freshdesk.com/en/support/solutions/articles/27000070416-baseball-rulebook
+        note: We don't use PONY's tournament or supplemental rulebooks during the spring season.
+      - title: Official MLB rules
+        url: https://www.mlb.com/glossary/rules
+  - title: Policies
+    items:
+      - title: Rules and Guidelines for Adult Behavior
+        url: /uploads/docs/adult-behavior-guidelines.pdf
+      - title: Concussion Protocol
+        url: /uploads/docs/concussion-protocol.pdf
+      - title: Social Media Policy
+        url: /uploads/docs/social-media-policy.pdf
+      - title: Media Permission Policy
+        url: /uploads/docs/media-permission-policy.doc
+      - title: Batting Cage Rules
+        url: /uploads/docs/batting-cage-rules.docx
+  - title: For coaches and team volunteers
+    items:
+      - title: PCA Parent Pledge
+        url: /uploads/docs/pca-parent-pledge.docx
+      - title: Field Prep Instructions
+        url: /uploads/docs/field-prep-instructions.pdf
+      - title: Team Business Manager — Hours Entry
+        url: /uploads/docs/tbm-hours-entry-instructions.docx
+  - title: Youth umpires
+    items:
+      - title: Umpire Registration Addendum
+        url: /uploads/docs/umpire-registration-addendum-2024.docx
+      - title: Umpire Assignment Sheet
+        url: /uploads/docs/umpire-assignment-sheet-2024.docx
+      - title: Using Assignr
+        url: /uploads/docs/using-assignr.docx

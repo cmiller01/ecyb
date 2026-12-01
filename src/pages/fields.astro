@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { site, fields, mapsUrl } from '../lib/data';
+---
+<Base title="Fields" description="Where ECYB plays, and how rainouts work.">
+  <PageHead eyebrow="Fields" title="Where we play" intro="All ECYB games are at City of El Cerrito parks. Tap a park for directions." />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="grid grid-3">
+        {fields.parks.map((p: any) => (
+          <article class="park card">
+            <h3>{p.name}</h3>
+            <p class="muted">{p.address}</p>
+            <p class="park__tags">{p.used_by.map((d: string) => <span class="tag">{d}</span>)}</p>
+            <a href={mapsUrl(p.address)} rel="noopener">Directions <span class="ext" aria-hidden="true"></span></a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap fields-grid">
+      <div class="policy">
+        <h2>Rainout policy</h2>
+        <h3>Weekdays</h3>
+        <p>The City of El Cerrito decides whether fields are closed Monday through Friday. Sign up for its free alerts: on the City's <a href={site.links.city_field_alerts} rel="noopener">Notify Me page</a>, enter your email, scroll to <em>Calendar</em>, and choose email or text for <strong>Play Fields Closure Status</strong>.</p>
+        <h3>Weekends</h3>
+        <p>If the City closes fields for the weekend, the league president emails all families. Otherwise, division presidents check the fields and email or text every manager and team business manager <strong>by 8am</strong> Saturday (and Sunday) with a clear ON or OFF. If rain is expected later in the day, we try to play morning games and cancel later ones as needed.</p>
+        <h3>During a game</h3>
+        <p>Umpires decide whether conditions are safe to keep playing.</p>
+        <div class="callout">
+          <p><strong>Please stay off closed fields — all of them, not just the dirt.</strong> The City can fine the league $200 for teams on closed fields. Even with no closure notice, if infields are muddy, water is pooling, or dirt sticks to cleats, please stay off.</p>
+        </div>
+      </div>
+      <aside class="card alerts-card">
+        <h3>Get closure alerts</h3>
+        <p class="muted">The City sends field closures by email or text. It's the fastest way to know on a wet weekday.</p>
+        <a class="btn btn--green btn--sm" href={site.links.city_field_alerts} rel="noopener">Sign up with the City <span class="ext" aria-hidden="true"></span></a>
+      </aside>
+    </div>
+  </section>
+
+</Base>
+
+<style>
+  .fields-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(24px, 5vw, 56px); align-items: start; }
+  .alerts-card h3 { font-size: 1.2rem; }
+  .policy h3 { margin-top: 1.5rem; margin-bottom: 0.3rem; }
+  .policy h3:first-of-type { margin-top: 0.5rem; }
+  .policy .callout { margin-top: 1.5rem; }
+  .park h3 { font-size: 1.2rem; margin-bottom: 0.2rem; }
+  .park p { margin-bottom: 0.75rem; }
+  .park__tags { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+  .park a { font-weight: 600; }
+  @media (max-width: 900px) { .fields-grid { grid-template-columns: 1fr; } }
+</style>
