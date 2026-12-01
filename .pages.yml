@@ -1,7 +1,13 @@
 # Pages CMS configuration — https://pagescms.org/docs/configuration/
 # Editors sign in at https://app.pagescms.org with GitHub (or an email invite),
 # pick this repo, and edit content with forms. Each save is a commit; Cloudflare
-# Pages rebuilds the site automatically in about a minute.
+# rebuilds the site automatically in about a minute.
+
+settings:
+  commit:
+    # Record the editor's name and email on each commit, so git history shows
+    # who changed what. The default credits collaborators' edits to the app.
+    identity: user
 
 media:
   input: public/uploads
